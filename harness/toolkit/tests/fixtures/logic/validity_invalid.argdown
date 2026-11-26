@@ -1,0 +1,32 @@
+===
+title: Test - Invalid Deductive Validity
+description: Test file for check_deductive_validity - invalid case (premises don't entail conclusion)
+===
+
+# Arguments
+
+<Non Entailment>: Premises don't logically support the conclusion.
+
+  (1) All cats are animals.
+  {
+    formula: "(forall ((x Cat)) (Animal x))"
+    declarations:
+      "(declare-sort Cat)": "Cats"
+      "(declare-fun Animal (Cat) Bool)": "is an animal"
+  }
+  (2) Some dogs are brown.
+  {
+    formula: "(exists ((x Dog)) (Brown x))"
+    declarations:
+      "(declare-sort Dog)": "Dogs"
+      "(declare-fun Brown (Dog) Bool)": "is brown"
+  }
+  -- {"from": [1, 2], "scheme": "Non Sequitur"} --
+  (3) Socrates is mortal.
+  {
+    formula: "(Mort socrates)"
+    declarations:
+      "(declare-sort Person)": "Person"
+      "(declare-const socrates Person)": "Socrates"
+      "(declare-fun Mort (Person) Bool)": "is mortal"
+  }

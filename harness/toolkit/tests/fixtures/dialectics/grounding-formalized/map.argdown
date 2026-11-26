@@ -1,0 +1,75 @@
+// pass: base `[NotQ1] >< [Q1]` declared in the file of B1
+[NotQ1]
+  -> <B1>
+
+// pass: base declared in the file of A2, which concludes [NotQ2]
+[NotQ2]
+  -> <B2>
+
+// ungrounded: `[Y3] >< [Q3]` is declared only in the file of A8
+[Y3]
+  -> <B3>
+
+// pass: `[S4] +> [P4]` declared in the file of B4
+[S4]
+  +> <B4>
+
+// pass: support by identity ([P5] is a premise of B5)
+[P5]
+  +> <B5>
+
+// pass: A6's conclusion [N6] >< [Q6] declared in A6's file
+<A6>
+  -> <B6>
+
+// pass: `[C7] -> [S7]` declared in A7's file
+<A7>
+  -> [S7]
+
+// ungrounded: A8's file declares no relation between [C8] and [S8]
+<A8>
+  -> [S8]
+
+// unchecked: <U> is not reconstructed
+<U>
+  +> <B1>
+
+// unchecked: undercut
+<A6>
+  _> <B1>
+
+// ungrounded: [I9] is an intermediate conclusion of B9, not a premise
+<A9>
+  -> <B9>
+
+// ungrounded: [I10] is an intermediate conclusion of A10, not its conclusion
+<A10>
+  -> <B10>
+
+// ungrounded: the premise of B11 has no title
+<A6>
+  -> <B11>
+
+// pass: chain `[C12] +> [X12]` (A12's file), `[X12] -> [Q12]` (B12's file)
+<A12>
+  -> <B12>
+
+// pass, claim to claim: `[C13] >< [D13]` declared in an argument file
+[C13]
+  -> [D13]
+
+// pass, claim to claim: chain `[C14] +> [X14]`, `[X14] +> [D14]` across argument files
+[C14]
+  +> [D14]
+
+// ungrounded, claim to claim: [C15] occurs in an argument file, nothing relates it to [D15]
+[C15]
+  -> [D15]
+
+// ungrounded, claim to claim: only `[C16] -> [D16]` declared, not contradiction
+[C16]
+  >< [D16]
+
+// unchecked, claim to claim: neither claim occurs in an argument file yet
+[C17]
+  -> [D17]

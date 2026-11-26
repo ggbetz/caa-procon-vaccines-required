@@ -1,0 +1,8 @@
+<B1>
+
+(1) [Q1]: q1. {formula: "Q1", declarations: {"Q1": "(declare-const Q1 Bool)", "R1": "(declare-const R1 Bool)", "NotQ1": "(declare-const NotQ1 Bool)"}}
+----
+(2) [R1]: r1. {formula: "R1"}
+
+[NotQ1]  {formula: "(not Q1)"}
+  >< [Q1]

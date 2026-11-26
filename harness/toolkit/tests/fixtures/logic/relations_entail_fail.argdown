@@ -1,0 +1,19 @@
+===
+title: Relations entail fail
+description: RFC 0005 relation check fixture
+===
+
+<Entail fail>
+
+(1) [P]: p.
+  {
+    formula: "p"
+    declarations:
+      "(declare-const p Bool)": "p"
+      "(declare-const q Bool)": "q"
+  }
+  +> [Q]: q.
+    {formula: "q"}
+-- {"from": [1], "scheme": "weakening"} --
+(2) [C]: p or q.
+  {formula: "(or p q)"}

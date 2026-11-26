@@ -1,0 +1,9 @@
+// Reflexive relations (a node related to itself) are not screened.
+
+[A]: Vaccination should be required.
+  +> [A]
+  -> [B]: Vaccination should not be required.
+
+<X>: Vaccines are safe, so vaccination should be required.
+  +> <X>
+  +> [A]

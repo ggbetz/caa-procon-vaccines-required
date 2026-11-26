@@ -1,0 +1,5 @@
+method/examples/censorship/reconstructions/arguments/no-harm-trumps-freedom-of-speech.argdown: info [formalization.skipped] <No-Harm trumps Freedom-of-Speech>: not formalized, skipped (spec: formalize: selected)
+{
+  "files": 4
+}
+formalization validate: passed (0 errors, 0 warnings)

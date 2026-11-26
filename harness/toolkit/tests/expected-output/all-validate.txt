@@ -1,0 +1,36 @@
+method/examples/censorship/spec.md: info [spec.missing] no spec; defaults in effect
+method/examples/censorship/annotations/censorship.yml:5: info [span.resolved] S-pro section line 1: "# Censorship by the State … matter what their artistic merit." (887 chars)
+method/examples/censorship/annotations/censorship.yml:11: info [span.resolved] A-no-harm argument line 7: "Freedom of speech is never … it causes harm to others" (117 chars)
+method/examples/censorship/annotations/censorship.yml:16: info [span.resolved] A-racial-hatred argument line 7: "we all recognise the value … against incitement to racial hatred." (92 chars)
+method/examples/censorship/annotations/censorship.yml:21: info [span.resolved] C-censorship claim line 7: "it is not the case … censorship is wrong in principle" (56 chars)
+method/examples/censorship/annotations/censorship.yml:25: info [span.resolved] A-sex-violence argument line 9: "Certain types of literature or … matter what their artistic merit." (352 chars)
+method/examples/censorship/annotations/censorship.yml:30: info [span.resolved] S-con section line 11: "## Con Censorship is wrong … individual's personality is formed first." (823 chars)
+method/examples/censorship/annotations/censorship.yml:36: info [span.resolved] A-freedom-of-speech argument line 13: "Censorship is wrong in principle. … a free and civilized society." (193 chars)
+method/examples/censorship/annotations/censorship.yml:41: info [span.resolved] A-inclusive-debate argument line 13: "Censorship such as legislation against … into open and rational debate." (232 chars)
+method/examples/censorship/annotations/censorship.yml:46: info [span.resolved] A-causal-link argument line 15: "In fact, the link between … individual's personality is formed first." (386 chars)
+method/examples/censorship/tmp/map.json: info [map.json-written] vetted JSON model written (inspect it before writing CUE constraints)
+method/examples/censorship/reconstructions/arguments/no-harm-trumps-freedom-of-speech.argdown: info [formalization.skipped] <No-Harm trumps Freedom-of-Speech>: not formalized, skipped (spec: formalize: selected)
+method/examples/censorship/reconstructions/arguments/no-harm-trumps-freedom-of-speech.argdown: info [formalization.skipped] <No-Harm trumps Freedom-of-Speech>: not formalized, skipped (spec: formalize: selected)
+method/examples/censorship/reconstructions/map.argdown: info [alignment.grounded] support edge <Argument from racial hatred> +> [Censorship] (line 70) is grounded without declared relations: source and target are the same statement
+method/examples/censorship/reconstructions/map.argdown: info [alignment.grounded] attack edge <Argument from Freedom of Speech> -> [Censorship] (line 74) is grounded by `[Untitled 3] >< [Censorship]` (method/examples/censorship/reconstructions/arguments/argument-from-freedom-of-speech.argdown:32)
+method/examples/censorship/reconstructions/map.argdown: info [alignment.grounded] attack edge <No-Harm trumps Freedom-of-Speech> -> [Absolute Freedom of Speech] (line 78) is grounded by `[Untitled 3] -> [Absolute Freedom of Speech]` (method/examples/censorship/reconstructions/arguments/no-harm-trumps-freedom-of-speech.argdown:13)
+method/examples/censorship/reconstructions/map.argdown: info [alignment.grounded] support edge [Absolute Freedom of Speech] +> <Argument from Freedom of Speech> (line 77) is grounded without declared relations: source and target are the same statement
+method/examples/censorship/reconstructions/map.argdown: info [alignment.relations-unchecked] 3 relation(s) involve unreconstructed arguments, claims not yet in any argument file, or undercuts; grounding not checked
+{
+  "checks": {
+    "corpus lint": "passed",
+    "synopsis lint": "passed",
+    "spec lint": "passed",
+    "spec validate": "passed",
+    "annotation lint": "passed",
+    "annotation validate": "passed",
+    "map lint": "passed",
+    "map validate": "passed",
+    "reconstruction lint": "passed",
+    "reconstruction validate": "passed",
+    "formalization lint": "passed",
+    "formalization validate": "passed",
+    "alignment validate": "passed"
+  }
+}
+all validate: passed (0 errors, 0 warnings)

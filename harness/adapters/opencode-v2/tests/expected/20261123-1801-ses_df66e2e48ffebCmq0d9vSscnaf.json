@@ -1,0 +1,260 @@
+{
+  "schema": 1,
+  "id": "ses_df66e2e48ffebCmq0d9vSscnaf",
+  "adapter": {
+    "name": "opencode-v2",
+    "runtime": "opencode 2.2.7"
+  },
+  "template": {
+    "version": "0.2.0",
+    "commit": "abc1234",
+    "dirty": false
+  },
+  "client": "run",
+  "label": "e2e",
+  "started": "2026-11-23T18:01:21Z",
+  "ended": "2026-11-23T18:20:47Z",
+  "human_turns": 1,
+  "sessions": [
+    {
+      "id": "ses_df66e2e48ffebCmq0d9vSscnaf",
+      "parent": null,
+      "role": "project-manager",
+      "title": "e2e 3",
+      "outcome": "succeeded",
+      "started": "2026-11-23T18:01:21Z",
+      "ended": "2026-11-23T18:20:47Z",
+      "models": {
+        "ki-toolbox-scc/kit.glm-5.3-flash": {
+          "messages": 34,
+          "tokens": {
+            "input": 210305,
+            "output": 16604,
+            "reasoning": 6609,
+            "cache_read": 1677582,
+            "cache_write": 0
+          }
+        }
+      },
+      "tool_calls": 39,
+      "tool_failures": 2,
+      "tool_refusals": 0
+    },
+    {
+      "id": "ses_df66cabceffdvoU02zWewp53eS",
+      "parent": "ses_df66e2e48ffebCmq0d9vSscnaf",
+      "role": "reconstructor",
+      "title": "M6 refine pass on reconstructions",
+      "outcome": "succeeded",
+      "started": "2026-11-23T18:03:00Z",
+      "ended": "2026-11-23T18:09:20Z",
+      "models": {
+        "ki-toolbox-scc/kit.glm-5.3-flash": {
+          "messages": 89,
+          "tokens": {
+            "input": 245584,
+            "output": 11841,
+            "reasoning": 22586,
+            "cache_read": 5329979,
+            "cache_write": 0
+          }
+        }
+      },
+      "tool_calls": 100,
+      "tool_failures": 1,
+      "tool_refusals": 0
+    },
+    {
+      "id": "ses_df66cabcdffenQTza73pDeeu2j",
+      "parent": "ses_df66e2e48ffebCmq0d9vSscnaf",
+      "role": "annotator",
+      "title": "M6 alignment pass on annotations",
+      "outcome": "succeeded",
+      "started": "2026-11-23T18:03:00Z",
+      "ended": "2026-11-23T18:08:38Z",
+      "models": {
+        "ki-toolbox-scc/kit.glm-5.3-flash": {
+          "messages": 35,
+          "tokens": {
+            "input": 354169,
+            "output": 6595,
+            "reasoning": 44305,
+            "cache_read": 2696058,
+            "cache_write": 0
+          }
+        }
+      },
+      "tool_calls": 53,
+      "tool_failures": 0,
+      "tool_refusals": 3
+    },
+    {
+      "id": "ses_df66cabcbffeacmXyMI0Qoxmmv",
+      "parent": "ses_df66e2e48ffebCmq0d9vSscnaf",
+      "role": "governance-steward",
+      "title": "M6 design-decision RFCs",
+      "outcome": "succeeded",
+      "started": "2026-11-23T18:03:00Z",
+      "ended": "2026-11-23T18:07:13Z",
+      "models": {
+        "ki-toolbox-scc/kit.glm-5.3-flash": {
+          "messages": 21,
+          "tokens": {
+            "input": 154933,
+            "output": 7179,
+            "reasoning": 4057,
+            "cache_read": 629132,
+            "cache_write": 0
+          }
+        }
+      },
+      "tool_calls": 31,
+      "tool_failures": 0,
+      "tool_refusals": 0
+    },
+    {
+      "id": "ses_df66bce88ffeohNqpFcbe6JAWx",
+      "parent": "ses_df66cabcbffeacmXyMI0Qoxmmv",
+      "role": "research-assistant",
+      "title": "Method basis for decision-record RFC",
+      "outcome": "succeeded",
+      "started": "2026-11-23T18:03:56Z",
+      "ended": "2026-11-23T18:06:01Z",
+      "models": {
+        "ki-toolbox-scc/kit.glm-5.3-flash": {
+          "messages": 15,
+          "tokens": {
+            "input": 68106,
+            "output": 1384,
+            "reasoning": 2874,
+            "cache_read": 157010,
+            "cache_write": 0
+          }
+        }
+      },
+      "tool_calls": 21,
+      "tool_failures": 0,
+      "tool_refusals": 2
+    },
+    {
+      "id": "ses_df6661fa4ffeYIXSy47x3kPxzJ",
+      "parent": "ses_df66e2e48ffebCmq0d9vSscnaf",
+      "role": "mapper",
+      "title": "M6 mapper round: ids + wiring",
+      "outcome": "succeeded",
+      "started": "2026-11-23T18:10:09Z",
+      "ended": "2026-11-23T18:12:58Z",
+      "models": {
+        "ki-toolbox-scc/kit.glm-5.3-flash": {
+          "messages": 36,
+          "tokens": {
+            "input": 192622,
+            "output": 9847,
+            "reasoning": 13793,
+            "cache_read": 1226179,
+            "cache_write": 0
+          }
+        }
+      },
+      "tool_calls": 43,
+      "tool_failures": 0,
+      "tool_refusals": 2
+    },
+    {
+      "id": "ses_df6634bd1ffeKAn6mTtMr9zxd8",
+      "parent": "ses_df66e2e48ffebCmq0d9vSscnaf",
+      "role": "review-lead",
+      "title": "M6 baseline quality review",
+      "outcome": "succeeded",
+      "started": "2026-11-23T18:13:14Z",
+      "ended": "2026-11-23T18:20:18Z",
+      "models": {
+        "ki-toolbox-scc/kit.glm-5.3-flash": {
+          "messages": 20,
+          "tokens": {
+            "input": 330390,
+            "output": 10133,
+            "reasoning": 23269,
+            "cache_read": 1134219,
+            "cache_write": 0
+          }
+        }
+      },
+      "tool_calls": 28,
+      "tool_failures": 1,
+      "tool_refusals": 0
+    },
+    {
+      "id": "ses_df662d4fcffeeJekDptBZSdcLD",
+      "parent": "ses_df6634bd1ffeKAn6mTtMr9zxd8",
+      "role": "research-assistant",
+      "title": "Critic pass of the CAA",
+      "outcome": "succeeded",
+      "started": "2026-11-23T18:13:44Z",
+      "ended": "2026-11-23T18:17:27Z",
+      "models": {
+        "ki-toolbox-scc/kit.glm-5.3-flash": {
+          "messages": 25,
+          "tokens": {
+            "input": 384249,
+            "output": 8529,
+            "reasoning": 23936,
+            "cache_read": 1703045,
+            "cache_write": 0
+          }
+        }
+      },
+      "tool_calls": 33,
+      "tool_failures": 0,
+      "tool_refusals": 0
+    },
+    {
+      "id": "ses_df661f667ffeNxP9n5RP1sa7f0",
+      "parent": "ses_df6634bd1ffeKAn6mTtMr9zxd8",
+      "role": "research-assistant",
+      "title": "M6 critic pass (foreground)",
+      "outcome": "succeeded",
+      "started": "2026-11-23T18:14:41Z",
+      "ended": "2026-11-23T18:14:52Z",
+      "models": {
+        "ki-toolbox-scc/kit.glm-5.3-flash": {
+          "messages": 5,
+          "tokens": {
+            "input": 12385,
+            "output": 145,
+            "reasoning": 105,
+            "cache_read": 46670,
+            "cache_write": 0
+          }
+        }
+      },
+      "tool_calls": 6,
+      "tool_failures": 0,
+      "tool_refusals": 0
+    },
+    {
+      "id": "ses_df661a8edffewD5V3lfeNZr2Tt",
+      "parent": "ses_df6634bd1ffeKAn6mTtMr9zxd8",
+      "role": "research-assistant",
+      "title": "M6 critic pass retry",
+      "outcome": "succeeded",
+      "started": "2026-11-23T18:15:01Z",
+      "ended": "2026-11-23T18:18:03Z",
+      "models": {
+        "ki-toolbox-scc/kit.glm-5.3-flash": {
+          "messages": 49,
+          "tokens": {
+            "input": 258181,
+            "output": 6308,
+            "reasoning": 18842,
+            "cache_read": 2913705,
+            "cache_write": 0
+          }
+        }
+      },
+      "tool_calls": 65,
+      "tool_failures": 1,
+      "tool_refusals": 2
+    }
+  ]
+}

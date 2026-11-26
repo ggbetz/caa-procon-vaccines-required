@@ -1,0 +1,22 @@
+===
+title: Test - grounding of dialectical relations
+===
+
+@include(map.argdown)
+@include(arguments/b1.argdown)
+@include(arguments/b2.argdown)
+@include(arguments/a2.argdown)
+@include(arguments/b3.argdown)
+@include(arguments/b4.argdown)
+@include(arguments/b5.argdown)
+@include(arguments/a6.argdown)
+@include(arguments/b6.argdown)
+@include(arguments/a7.argdown)
+@include(arguments/a8.argdown)
+@include(arguments/a9.argdown)
+@include(arguments/b9.argdown)
+@include(arguments/a10.argdown)
+@include(arguments/b10.argdown)
+@include(arguments/b11.argdown)
+@include(arguments/a12.argdown)
+@include(arguments/b12.argdown)

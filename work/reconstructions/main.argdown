@@ -1,0 +1,13 @@
+===
+title: TBA
+description: Single central entrypoint for this CAA (frontmatter and @include lines only)
+owner: reconstructor
+===
+
+/*
+  Owned by: reconstructor. Edits are limited to adding/removing @include
+  lines — one for map.argdown, one per file under arguments/.
+  Reference example: method/examples/censorship/reconstructions/main.argdown
+*/
+
+@include(map.argdown)

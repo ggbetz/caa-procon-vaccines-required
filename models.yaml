@@ -1,0 +1,46 @@
+# LLM providers and models of this project (RFC 0013). API keys go in .env.
+# models.local.yaml (gitignored, same format) replaces this file if present.
+# opencode starts with the config regenerated from this file; check it with
+# `make -C harness/adapters lint` and the model IDs with `make -C harness/adapters models`.
+#
+# - Model references are `<provider>/<model>`.
+# - Providers must be OpenAI-compatible (chat completions with tool calls,
+#   `GET <base_url>/models`).
+# - `${VAR}` in `api_key` is a variable in .env; list it in .env.example.
+# - `screening` (optional): the decision model of the screens (RFC 0012), on a
+#   provider with `api: systemone` (serves `POST <base_url>/systemone`: vllm-sr,
+#   vLLM, llama.cpp, LM Studio); without it, no screens run. Such providers
+#   are never given to agents; `api_key` is optional, `concurrency` (default 8)
+#   caps requests in flight, per model only `model_id` and `revision` (cache key).
+# - Per provider, optional: `headers` (extra request headers, e.g.
+#   `X-HF-Bill-To: <org>` to bill a Hugging Face organization).
+# - Model keys are the names used in model references; `model_id` (optional,
+#   default: the key) is the ID sent to the provider, so one model can be
+#   declared twice with different settings (e.g. per-role `reasoning_effort`).
+# - Per model: `context` and `output` (tokens), `vision: true` (accepts images,
+#   needed to view `just map-export` PNGs), `temperature` and
+#   `parallel_tool_calls`, `reasoning_effort` (`low`, `medium`, `high`)
+#   (default: the provider's).
+
+default: openrouter/glm-flash-low # every role without its own model
+
+roles: # optional: role → model reference
+  # review-lead: openrouter/glm-flash-medium
+
+# screening: decision-server/d3-ultra # optional: decision model of the screens
+
+providers:
+  openrouter:
+    name: OpenRouter
+    base_url: https://openrouter.ai/api/v1
+    api_key: ${OPENROUTER_API_KEY}
+    models:
+      glm-flash-low: { model_id: z-ai/glm-5.3-flash, context: 1048576, output: 131072, vision: true, temperature: 1.0, parallel_tool_calls: false, reasoning_effort: low }
+      glm-flash-medium: { model_id: z-ai/glm-5.3-flash, context: 1048576, output: 131072, vision: true, temperature: 1.0, parallel_tool_calls: false, reasoning_effort: medium }
+  # decision-server:
+  #   name: Decision server (vllm-sr)
+  #   api: systemone
+  #   base_url: http://<host>:<port>/v1
+  #   api_key: ${DECISION_SERVER_API_KEY}
+  #   models:
+  #     d3-ultra: { model_id: vllm-sr/d3-ultra-FP8, revision: "2026-11-17" }

@@ -1,0 +1,6 @@
+===
+title: Test - grounding gate
+===
+
+@include(map.argdown)
+@include(arguments/a.argdown)

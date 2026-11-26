@@ -1,0 +1,6 @@
+===
+title: forced-inference
+===
+
+@include(map.argdown)
+@include(arguments/a.argdown)

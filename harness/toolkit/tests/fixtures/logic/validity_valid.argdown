@@ -1,0 +1,25 @@
+===
+title: Test - Valid Deductive Validity
+description: Test file for check_deductive_validity - valid case (tautologically valid)
+===
+
+# Arguments
+
+<Modus Ponens>: If Rains then Wet. Rains. Therefore Wet.
+
+  (1) If Rains then Wet.
+  {
+    formula: "(=> Rains Wet)"
+    declarations:
+      "(declare-const Rains Bool)": "It rains"
+      "(declare-const Wet Bool)": "The ground is wet"
+  }
+  (2) Rains.
+  {
+    formula: "Rains"
+  }
+  -- {"from": [1, 2], "scheme": "Modus Ponens"} --
+  (3) Wet.
+  {
+    formula: "Wet"
+  }

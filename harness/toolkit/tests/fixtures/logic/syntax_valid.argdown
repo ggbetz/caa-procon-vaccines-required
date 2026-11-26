@@ -1,0 +1,28 @@
+===
+title: Test - Valid Formalizations
+description: Test file for check_formalizations_syntax - valid case
+===
+
+# Arguments
+
+<Universal Instantiation>: All humans are mortal. Socrates is human. Therefore Socrates is mortal.
+
+  (1) All humans are mortal.
+  {
+    formula: "(forall ((x Person)) (Mortal x))"
+    declarations:
+      "(declare-sort Person)": "People"
+      "(declare-fun Mortal (Person) Bool)": "is mortal"
+  }
+  (2) Socrates is human.
+  {
+    formula: "(Human socrates)"
+    declarations:
+      "(declare-const socrates Person)": "Socrates"
+      "(declare-fun Human (Person) Bool)": "is human"
+  }
+  -- {"from": [1, 2], "scheme": "Universal Instantiation"} --
+  (3) Socrates is mortal.
+  {
+    formula: "(Mortal socrates)"
+  }

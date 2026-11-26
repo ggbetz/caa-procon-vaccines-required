@@ -1,0 +1,83 @@
+#!/bin/sh
+# Project-local opencode v2 launcher.
+# Keeps v2's global state (config, data incl. session db, state, cache, tmp)
+# inside the project, so it never mixes with a globally installed opencode v1,
+# which uses the same default XDG locations.
+set -e
+ADAPTER_DIR="$(cd "$(dirname "$0")/.." && pwd)"
+ROOT="$(cd "$ADAPTER_DIR/../../.." && pwd)"
+OC_HOME="$ROOT/.devbox/opencode-home"
+export XDG_CONFIG_HOME="$OC_HOME/config"
+export XDG_DATA_HOME="$OC_HOME/data"
+export XDG_STATE_HOME="$OC_HOME/state"
+export XDG_CACHE_HOME="$OC_HOME/cache"
+export TMPDIR="$OC_HOME/tmp"
+mkdir -p "$XDG_CONFIG_HOME" "$XDG_DATA_HOME" "$XDG_STATE_HOME" "$XDG_CACHE_HOME" "$TMPDIR"
+OC="$ADAPTER_DIR/node_modules/.bin/opencode"
+
+TSX="$ADAPTER_DIR/../node_modules/.bin/tsx"
+
+# Session commands: the TUI and `opencode run`.
+SESSION=
+if [ "$1" = run ]; then SESSION=run
+elif [ $# -eq 0 ] || [ "${1#-}" != "$1" ] || [ -d "$1" ]; then SESSION=tui
+fi
+
+# Sessions start with the config rendered from harness/agents/ and models.yaml,
+# or models.local.yaml if present (RFC 0013 §6.2): regenerate whatever
+# changed. Fails on an invalid model config or manifest, before opencode starts.
+if [ -n "$SESSION" ] && [ -x "$TSX" ]; then (cd "$ROOT" && "$TSX" "$ADAPTER_DIR/generate.ts" --quiet); fi
+
+# The TUI and `opencode run` get a private server (--standalone): it ends
+# with them and reads the current environment (e.g. API keys from .env) at
+# every start. Without it, they would attach to v2's background service, which
+# keeps running after the shell exits and keeps the environment it was started
+# with. OPENCODE_SERVICE=1 opts out; --server/--standalone given are kept.
+case " $* " in *" --server"*|*" --standalone "*) ;; *)
+  if [ -z "$OPENCODE_SERVICE" ]; then
+    if [ "$1" = run ]; then shift; set -- run --standalone "$@"
+    elif [ $# -eq 0 ] || [ "${1#-}" != "$1" ] || [ -d "$1" ]; then set -- --standalone "$@"
+    fi
+  fi ;;
+esac
+
+# Other commands (`opencode api`, the probes) use the background service. It
+# listens on a fixed default port (49374); with one isolated state dir per
+# project, every project needs its own port: derive a stable one from the
+# project path (range 41000-48999), set it once. Stop it: opencode service stop
+PORT=$((41000 + $(printf '%s' "$ROOT" | cksum | cut -d' ' -f1) % 8000))
+PORT_MARK="$OC_HOME/service-port"
+if [ "$(cat "$PORT_MARK" 2>/dev/null)" != "$PORT" ]; then
+  "$OC" service set port "$PORT" >/dev/null && printf '%s' "$PORT" > "$PORT_MARK"
+fi
+
+# `opencode run` reads stdin to EOF before it contacts the server whenever
+# stdin is not a terminal (and appends it to the message). An inherited stdin
+# that never closes (agent harnesses, CI, editors) makes every run hang with
+# only "cli starting" in the log. Detach it, unless the caller pipes a message
+# on purpose: OPENCODE_RUN_STDIN=1 opencode run < prompt.txt
+DETACH=
+if [ "$1" = run ] && [ ! -t 0 ] && [ -z "$OPENCODE_RUN_STDIN" ]; then DETACH=1; fi
+
+# Other commands (`opencode api`, `session export`, the probes) replace this shell.
+if [ -z "$SESSION" ]; then
+  if [ -n "$DETACH" ]; then exec "$OC" "$@" </dev/null; fi
+  exec "$OC" "$@"
+fi
+
+# Sessions run as a child; when opencode exits, the run logs of new and
+# updated sessions are written to runs/ (RFC 0014 §6.1). Ctrl-C stops
+# opencode, not the export: while opencode runs, the trap is a handler (not
+# ''), so opencode still gets the signal; during the export SIGINT is ignored,
+# and the exporter inherits that. The exit code stays opencode's.
+since="$(date +%s)000"
+trap 'true' INT
+rc=0
+if [ -n "$DETACH" ]; then "$OC" "$@" </dev/null || rc=$?
+else "$OC" "$@" || rc=$?
+fi
+trap '' INT
+if ! (cd "$ROOT" && "$TSX" "$ADAPTER_DIR/run-log.ts" --client "$SESSION" --since "$since"); then
+  echo "opencode: run log export failed; retry with: just run-log" >&2
+fi
+exit "$rc"

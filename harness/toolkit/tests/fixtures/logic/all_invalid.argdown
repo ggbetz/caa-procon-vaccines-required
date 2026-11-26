@@ -1,0 +1,38 @@
+===
+title: Test - All Checks Invalid
+description: Comprehensive test file for run_all_checks - invalid cases
+===
+
+# Central Claims
+
+[Rain]: It is raining.
+
+[Wet]: The ground is wet.
+
+# Argument Map
+
+[Rain]
+  <+ <Rain causes wetness>
+
+# Logical Reconstructions
+
+<Rain causes wetness>: If it rains, the ground becomes wet. It is raining. Therefore the ground is wet.
+
+  (1) If it rains, the ground becomes wet. // Missing closing paren
+  {
+    formula: "(=> (Rains) (Wet)"
+    declarations:
+      "(declare-const Rains Bool)": "It rains"
+      "(declare-const Wet Bool)": "The ground is wet"
+  }
+  (2) It is raining.
+  {
+    formula: "Rains"
+  }
+  -- {"from": [1], "scheme": "Modus Ponens"} --
+  (3) The ground is wet.
+  {
+    formula: "Wet"
+    declarations:
+      "(declare-const Wet Bool)": "The ground is wet"
+  }

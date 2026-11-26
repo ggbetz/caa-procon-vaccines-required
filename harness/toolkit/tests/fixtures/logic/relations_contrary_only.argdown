@@ -1,0 +1,18 @@
+===
+title: Relations contrary only
+description: RFC 0005 relation check fixture
+===
+
+<Contrary only>
+
+(1) [Big]: x is greater than 5.
+  {
+    formula: "(> x 5)"
+    declarations:
+      "(declare-const x Int)": "a number"
+  }
+  >< [Small]: x is less than 3.
+    {formula: "(< x 3)"}
+-- {"from": [1], "scheme": "weakening"} --
+(2) [Pos]: x is greater than 0.
+  {formula: "(> x 0)"}

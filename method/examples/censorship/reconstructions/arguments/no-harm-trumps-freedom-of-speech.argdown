@@ -1,0 +1,13 @@
+/*
+  Logical reconstruction: <No-Harm trumps Freedom-of-Speech>.
+  Owned by: reconstructor. Included from main.argdown; gist defined in map.argdown.
+  Coarse-scale reconstruction without formalization (auxiliary argument).
+*/
+
+<No-Harm trumps Freedom-of-Speech>
+
+(1) Sometimes, free speech causes serious harm to others.
+(2) No one has an absolute right to conduct that sometimes causes serious harm to others.
+-- {"from": [1,2]} --
+(3) Freedom of speech is not an absolute right.
+  -> [Absolute Freedom of Speech]

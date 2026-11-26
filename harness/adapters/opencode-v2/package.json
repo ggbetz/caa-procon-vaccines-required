@@ -1,0 +1,9 @@
+{
+  "name": "argunauts-adapter-opencode-v2",
+  "private": true,
+  "type": "module",
+  "description": "opencode v2 adapter for Argunauts: pins the opencode CLI project-locally and renders .opencode/ from harness/agents/ and harness/skills/.",
+  "devDependencies": {
+    "@opencode/cli": "2.2.7"
+  }
+}

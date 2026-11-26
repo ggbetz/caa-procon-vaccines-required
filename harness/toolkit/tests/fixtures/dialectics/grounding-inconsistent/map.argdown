@@ -1,0 +1,6 @@
+// would pass, but the gate holds
+[A]
+  -> [Z]
+
+[A]
+  +> [B]

@@ -1,0 +1,40 @@
+/*
+  Logical reconstruction: <Argument from racial hatred>.
+  Owned by: reconstructor. Included from main.argdown; gist defined in map.argdown.
+  Fine-scale reconstruction with predicate-logic formalization and an
+  intermediate conclusion (smallest inferential steps).
+*/
+
+<Argument from racial hatred>
+
+(1) [IRC-legislation]: Legislation against incitement to racial hatred is permissible.
+{
+  isInMap: false
+  formula: "(Permissible irc)"
+  declarations:
+    "(declare-sort Policy)": "policies / forms of state action"
+    "(declare-const irc Policy)": "legislation against incitement to racial hatred"
+    "(declare-fun Permissible (Policy) Bool)": "is permissible"
+}
+(2) Legislation against incitement to racial hatred is a form of censorship.
+{
+  formula: "(FormOfCensorship irc)"
+  declarations:
+    "(declare-fun FormOfCensorship (Policy) Bool)": "is a form of censorship"
+}
+-- {"from": [1,2], "scheme": "existential generalization"} --
+(3) Some form of censorship is permissible.
+{
+  formula: "(exists ((x Policy)) (and (FormOfCensorship x) (Permissible x)))"
+}
+(4) If some form of censorship is permissible, then censorship is not wrong in principle.
+{
+  formula: "(=> (exists ((x Policy)) (and (FormOfCensorship x) (Permissible x))) cens_not_wrong)"
+  declarations:
+    "(declare-const cens_not_wrong Bool)": "censorship is not wrong in principle"
+}
+-- {"from": [3,4], "scheme": "modus ponens"} --
+(5) [Censorship]
+{
+  formula: "cens_not_wrong"
+}

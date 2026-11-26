@@ -1,0 +1,31 @@
+===
+title: Relations bare target
+description: RFC 0005 relation check fixture
+===
+
+<Base>
+
+(1) [M]: m.
+  {
+    formula: "m"
+    declarations:
+      "(declare-const m Bool)": "m"
+      "(declare-const q Bool)": "q"
+  }
+-- {"from": [1], "scheme": "weakening"} --
+(2) [C]: m or q.
+  {formula: "(or m q)"}
+
+<Other>
+
+(1) [N]: not m.
+  {
+    formula: "(not m)"
+    declarations:
+      "(declare-const m Bool)": "m"
+      "(declare-const q Bool)": "q"
+  }
+  >< [M]
+-- {"from": [1], "scheme": "weakening"} --
+(2) [D]: not m or q.
+  {formula: "(or (not m) q)"}

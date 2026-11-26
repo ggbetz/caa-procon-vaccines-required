@@ -1,0 +1,7 @@
+===
+title: untitled
+===
+
+@include(map.argdown)
+@include(arguments/a.argdown)
+@include(arguments/b.argdown)

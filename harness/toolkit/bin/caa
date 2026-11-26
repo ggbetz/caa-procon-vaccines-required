@@ -1,0 +1,4 @@
+#!/bin/sh
+# caa — CAA toolkit CLI (TypeScript). tsx as a loader, not its CLI: the CLI opens an IPC socket under TMPDIR, which breaks with long TMPDIR paths.
+dir=$(cd "$(dirname "$0")/.." && pwd)
+exec node --import "$dir/node_modules/tsx/dist/loader.mjs" "$dir/src/cli.ts" "$@"

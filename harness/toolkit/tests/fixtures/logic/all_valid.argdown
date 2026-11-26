@@ -1,0 +1,59 @@
+===
+title: Test - All Checks Valid
+description: Comprehensive test file for run_all_checks - valid case
+===
+
+# Central Claims
+
+[Rain]: It is raining.
+
+[Wet]: The ground is wet.
+
+# Argument Map
+
+[Rain]
+  <+ <Rain causes wetness>
+
+[Wet]
+  <+ <Wet implies slippery>
+
+# Logical Reconstructions
+
+<Rain causes wetness>: If it rains, the ground becomes wet. It is raining. Therefore the ground is wet.
+
+  (1) If it rains, the ground becomes wet.
+  {
+    formula: "(=> Rains Wet)"
+    declarations:
+      "(declare-const Rains Bool)": "It rains"
+      "(declare-const Wet Bool)": "The ground is wet"
+  }
+  (2) It is raining.
+  {
+    formula: "Rains"
+  }
+  -- {"from": [1, 2], "scheme": "Modus Ponens"} --
+  (3) The ground is wet.
+  {
+    formula: "Wet"
+  }
+    +> [Wet]
+
+<Wet implies slippery>: If the ground is wet, it is slippery.
+
+  (1) If the ground is wet, it is slippery.
+  {
+    formula: "(=> Wet Slippery)"
+    declarations:
+      "(declare-const Wet Bool)": "The ground is wet"
+      "(declare-const Slippery Bool)": "The ground is slippery"
+  }
+  (2) The ground is wet.
+  {
+    formula: "Wet"
+  }
+  -- {"from": [1,2], "scheme": "MP"} --
+  (3) The ground is slippery.
+  {
+    formula: "Slippery"
+  }

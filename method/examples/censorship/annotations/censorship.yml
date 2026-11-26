@@ -1,0 +1,49 @@
+---
+source: corpus/censorship.md
+---
+- kind: section
+  id: S-pro
+  title: Pro
+  summary: "Title and source note, followed by two arguments for censorship: harm limits free speech (as legislation against incitement to racial hatred shows), and media violence fosters similar behaviour in spectators."
+  regex: '^# Censorship by the State'
+  children:
+    - kind: argument
+      id: A-no-harm
+      regex: 'Freedom of speech is never an absolute right.*?causes harm to others'
+      attacks: [A-freedom-of-speech]
+      labels: [No-Harm trumps Freedom-of-Speech]
+    - kind: argument
+      id: A-racial-hatred
+      regex: 'we all recognise the value.*?incitement to racial hatred\.'
+      supports: [C-censorship]
+      labels: [Argument from racial hatred]
+    - kind: claim
+      id: C-censorship
+      regex: 'it is not the case that censorship is wrong in principle'
+      labels: [Censorship]
+    - kind: argument
+      id: A-sex-violence
+      regex: 'Certain types of literature.*?no matter what their artistic merit\.'
+      supports: [C-censorship]
+      labels: [Excessive sex and violence]
+- kind: section
+  id: S-con
+  title: Con
+  summary: "Two arguments against censorship: free expression is a fundamental principle of civilized society, and the causal link between media violence and real behaviour is inconclusive."
+  regex: '^## Con'
+  children:
+    - kind: argument
+      id: A-freedom-of-speech
+      regex: 'Censorship is wrong in principle\..*?a free and civilized society\.'
+      attacks: [C-censorship]
+      labels: [Argument from Freedom of Speech]
+    - kind: argument
+      id: A-inclusive-debate
+      regex: 'Censorship such as legislation.*?open and rational debate\.'
+      attacks: [A-racial-hatred]
+      labels: [Importance of inclusive public debate]
+    - kind: argument
+      id: A-causal-link
+      regex: 'In fact, the link between sex and violence.*?personality is formed first\.'
+      attacks: [A-sex-violence]
+      labels: [Causal link questionable]

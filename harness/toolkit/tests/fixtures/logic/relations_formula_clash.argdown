@@ -1,0 +1,23 @@
+===
+title: Relations formula clash
+description: RFC 0005 relation check fixture
+===
+
+<Clash>
+
+(1) [P]: p.
+  {
+    formula: "p"
+    declarations:
+      "(declare-const p Bool)": "p"
+      "(declare-const q Bool)": "q"
+  }
+  -> [Q]: not p.
+    {formula: "(not p)"}
+(2) [R]: p again.
+  {formula: "p"}
+  -> [Q]
+    {formula: "(not (not (not p)))"}
+-- {"from": [1, 2], "scheme": "conjunction"} --
+(3) [C]: p or q.
+  {formula: "(or p q)"}

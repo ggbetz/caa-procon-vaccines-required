@@ -1,0 +1,21 @@
+===
+title: Relations XOR pass
+description: RFC 0005 relation check fixture
+===
+
+<Xor>
+
+(1) [P]: p.
+  {
+    formula: "p"
+    declarations:
+      "(declare-const p Bool)": "p"
+      "(declare-const q Bool)": "q"
+  }
+  >< [NotP]: not p.
+    {formula: "(not p)"}
+(2) [Q]: q.
+  {formula: "q"}
+-- {"from": [1, 2], "scheme": "conjunction"} --
+(3) [C]: p and q.
+  {formula: "(and p q)"}

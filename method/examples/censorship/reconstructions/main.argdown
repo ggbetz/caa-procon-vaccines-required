@@ -1,0 +1,18 @@
+===
+title: Censorship by the State
+subTitle: Core arguments, map, and reconstructions
+author: Analyst Name
+date: 2026-07-13
+description: Golden example of a comprehensive argumentation analysis (CAA)
+primary_source: method/examples/censorship/corpus/censorship.md
+===
+
+/*
+  Single central entrypoint. Owned by: reconstructor
+  (edits are limited to adding/removing @include lines).
+*/
+
+@include(map.argdown)
+@include(arguments/argument-from-freedom-of-speech.argdown)
+@include(arguments/no-harm-trumps-freedom-of-speech.argdown)
+@include(arguments/argument-from-racial-hatred.argdown)

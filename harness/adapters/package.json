@@ -1,0 +1,11 @@
+{
+  "name": "argunauts-adapters",
+  "private": true,
+  "type": "module",
+  "description": "Boilerplate maintenance: manifest loader and lint for harness/agents/ and harness/skills/ (shared by the framework adapters).",
+  "dependencies": {
+    "js-yaml": "^4.1.0",
+    "tsx": "^4.0.0",
+    "zod": "^4.0.0"
+  }
+}

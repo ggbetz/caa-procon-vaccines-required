@@ -1,0 +1,77 @@
+# Reporting view: framework-of-reference attributes (Section IV) mapped to deterministic
+# checks and to judgment questions per artifact. Read by `just all-evaluate` and the review-lead agent.
+# Entries under checks/stats name `caa` commands; judgment questions are answered by a reviewer,
+# not verified mechanically. Standards (levels, required validators) are set by the spec.
+attributes:
+  - id: W
+    name: Well-formedness (precondition)
+    checks: [corpus lint, synopsis lint, annotation lint, map lint, reconstruction lint, formalization lint, spec lint, spec validate]
+  - id: A
+    name: Scope
+    stats: [corpus stats, annotation stats, map stats, alignment stats]
+    judgment:
+      annotation:
+        - "Are the clearly argumentative passages in scope annotated, including minor objections, replies and side reasons?"
+      map:
+        - "Do major objections, replies and alternative positions of the main debates appear as nodes?"
+      reconstruction:
+        - "Is a large enough share of the major arguments reconstructed, as required by the spec?"
+  - id: B
+    name: Scale
+    judgment:
+      annotation:
+        - "Are sections and spans segmented (paragraph, sentence, clause) at the granularity the spec requires?"
+      map:
+        - "Are complex lines of reasoning chains of argument nodes or single nodes, as required by the spec?"
+        - "Is the space of answers to the main question partitioned into as many claim nodes as the spec requires?"
+      reconstruction:
+        - "Are premises and intermediate conclusions at the granularity the spec requires, neither bundled nor over-split?"
+  - id: C
+    name: Exactness
+    checks: [reconstruction validate, map validate]
+    judgment:
+      synopsis:
+        - "Are section summaries short, explicit propositions or structured lists in a consistent style?"
+      annotation:
+        - "Do span labels follow the annotation conventions, with one clear primary argumentative role each?"
+        - "Can the intended structure be recovered from typed fields, without reading free-text comments?"
+      map:
+        - "Are claim nodes single, clear, truth-apt propositions rather than topics or slogans?"
+        - "Do argument gists distinguish conclusion and key premises and remain short?"
+        - "Is terminology disambiguated and applied consistently across node labels and gists?"
+      reconstruction:
+        - "Are premises and conclusions unambiguous single propositions with explicit logical contribution?"
+        - "Is the applied inference rule or argumentation scheme documented where the spec requires it?"
+        - "Do formalizations make internal structure explicit systematically, with a consistent legend and typed placeholders?"
+  - id: D
+    name: Accuracy
+    checks: [annotation validate, formalization validate]
+    judgment:
+      synopsis:
+        - "Do section summaries capture central theses and reasons without adding or suppressing claims?"
+      annotation:
+        - "Do annotated spans genuinely play the argumentative role they are tagged with, with fitting boundaries?"
+        - "Are non-argumentative passages left unlabelled and both supporting and attacking moves annotated?"
+      map:
+        - "Do claim nodes restate the corpus faithfully, including strength and qualifications?"
+        - "Do edges track support and attack relations the corpus indicates, not mere topical association?"
+      reconstruction:
+        - "Can each premise and conclusion be traced to passages in the corpus?"
+        - "Are unexpressed premises marked as such and reasonably attributable to the author?"
+        - "Does the inferential structure mirror how the text argues, without orphaned or idle steps?"
+  - id: E
+    name: Alignment
+    checks: [alignment validate]
+    stats: [alignment stats]
+    judgment:
+      annotation:
+        - "E.1: Do map relations mirror the support/attack or objection/reply relations recorded in annotations?"
+        - "E.3: Do annotation roles and reconstruction roles line up, e.g. annotated objections reconstructed as contraries?"
+      map:
+        - "E.1: Do map labels and gists parallel the wording and roles of annotated spans and summaries?"
+        - "E.2: Do argument node gists and reconstruction gists express the same key point?"
+        - "E.2: Are map support and attack edges backed up by the reconstructions?"
+      reconstruction:
+        - "E.2: Does each reconstruction gist correctly summarize its own premise-conclusion structure?"
+        - "E.3: Are reconstructed conclusions and premises anchored in annotated spans of matching content and stance?"
+        - "E.3: Do annotated argument and section groupings broadly match reconstruction grouping into arguments and sub-arguments?"

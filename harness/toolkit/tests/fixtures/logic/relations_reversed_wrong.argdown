@@ -1,0 +1,18 @@
+===
+title: Relations reversed wrong
+description: RFC 0005 relation check fixture
+===
+
+<Reversed wrong>
+
+(1) [P]: x is greater than 5.
+  {
+    formula: "(> x 5)"
+    declarations:
+      "(declare-const x Int)": "a number"
+  }
+  <+ [R]: x is greater than 3.
+    {formula: "(> x 3)"}
+-- {"from": [1], "scheme": "weakening"} --
+(2) [Pos]: x is greater than 0.
+  {formula: "(> x 0)"}

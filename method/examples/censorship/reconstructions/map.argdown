@@ -1,0 +1,78 @@
+/*
+  Argument map: claims, argument gists, dialectical structure.
+  Owned by: mapper. Included from main.argdown.
+*/
+
+/*******************************/
+/***      Central Claims     ***/
+/*******************************/
+
+[Censorship]: Censorship is not wrong in principle.
+{
+  annotation_ids:
+    method/examples/censorship/annotations/censorship.yml:
+      - "C-censorship"
+}
+
+[Absolute Freedom of Speech]: Freedom of speech is an absolute right.
+
+/*******************************/
+/***     Argument Gists      ***/
+/*******************************/
+
+<Argument from racial hatred>: Because legislation against incitement to racial hatred is a permissible form of censorship, censorship is not wrong in principle.
+{
+  annotation_ids:
+    method/examples/censorship/annotations/censorship.yml:
+      - "A-racial-hatred"
+}
+
+<Importance of inclusive public debate>: Because legislation against incitement to racial hatred drives racists underground instead of drawing them into the open and rational societal debate we ought to have, such legislation should not be enacted.
+{
+  annotation_ids:
+    method/examples/censorship/annotations/censorship.yml:
+      - "A-inclusive-debate"
+}
+
+<Excessive sex and violence>: Because excessive sex and violence in film and television contribute to similar behaviour in spectators and may therefore be banned, censorship is not wrong in principle.
+{
+  annotation_ids:
+    method/examples/censorship/annotations/censorship.yml:
+      - "A-sex-violence"
+}
+
+<Causal link questionable>: Because a pre-existing violent personality is the best explanation of violent video consumption, media violence does not bring about violent behaviour.
+{
+  annotation_ids:
+    method/examples/censorship/annotations/censorship.yml:
+      - "A-causal-link"
+}
+
+<Argument from Freedom of Speech>: Because freedom of speech is an absolute right and censorship violates it, censorship is wrong in principle.
+{
+  annotation_ids:
+    method/examples/censorship/annotations/censorship.yml:
+      - "A-freedom-of-speech"
+}
+
+<No-Harm trumps Freedom-of-Speech>: Because free speech sometimes causes serious harm to others, freedom of speech is not an absolute right.
+{
+  annotation_ids:
+    method/examples/censorship/annotations/censorship.yml:
+      - "A-no-harm"
+}
+
+/*******************************/
+/***      Argument Map       ***/
+/*******************************/
+
+[Censorship]
+  <+ <Argument from racial hatred>
+    <- <Importance of inclusive public debate>
+  <+ <Excessive sex and violence>
+    <- <Causal link questionable>
+  <- <Argument from Freedom of Speech>
+
+<Argument from Freedom of Speech>
+  <+ [Absolute Freedom of Speech]
+    <- <No-Harm trumps Freedom-of-Speech>

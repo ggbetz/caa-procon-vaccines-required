@@ -1,0 +1,177 @@
+method/examples/censorship/reconstructions/arguments/no-harm-trumps-freedom-of-speech.argdown: info [formalization.skipped] <No-Harm trumps Freedom-of-Speech>: not formalized, skipped (spec: formalize: selected)
+method/examples/censorship/spec.md: info [spec.missing] no spec; defaults in effect
+method/examples/censorship: info [judgment.annotation] Are the clearly argumentative passages in scope annotated, including minor objections, replies and side reasons?
+method/examples/censorship: info [judgment.map] Do major objections, replies and alternative positions of the main debates appear as nodes?
+method/examples/censorship: info [judgment.reconstruction] Is a large enough share of the major arguments reconstructed, as required by the spec?
+method/examples/censorship: info [judgment.annotation] Are sections and spans segmented (paragraph, sentence, clause) at the granularity the spec requires?
+method/examples/censorship: info [judgment.map] Are complex lines of reasoning chains of argument nodes or single nodes, as required by the spec?
+method/examples/censorship: info [judgment.map] Is the space of answers to the main question partitioned into as many claim nodes as the spec requires?
+method/examples/censorship: info [judgment.reconstruction] Are premises and intermediate conclusions at the granularity the spec requires, neither bundled nor over-split?
+method/examples/censorship/tmp/map.json: info [map.json-written] vetted JSON model written (inspect it before writing CUE constraints)
+method/examples/censorship: info [judgment.synopsis] Are section summaries short, explicit propositions or structured lists in a consistent style?
+method/examples/censorship: info [judgment.annotation] Do span labels follow the annotation conventions, with one clear primary argumentative role each?
+method/examples/censorship: info [judgment.annotation] Can the intended structure be recovered from typed fields, without reading free-text comments?
+method/examples/censorship: info [judgment.map] Are claim nodes single, clear, truth-apt propositions rather than topics or slogans?
+method/examples/censorship: info [judgment.map] Do argument gists distinguish conclusion and key premises and remain short?
+method/examples/censorship: info [judgment.map] Is terminology disambiguated and applied consistently across node labels and gists?
+method/examples/censorship: info [judgment.reconstruction] Are premises and conclusions unambiguous single propositions with explicit logical contribution?
+method/examples/censorship: info [judgment.reconstruction] Is the applied inference rule or argumentation scheme documented where the spec requires it?
+method/examples/censorship: info [judgment.reconstruction] Do formalizations make internal structure explicit systematically, with a consistent legend and typed placeholders?
+method/examples/censorship/annotations/censorship.yml:5: info [span.resolved] S-pro section line 1: "# Censorship by the State … matter what their artistic merit." (887 chars)
+method/examples/censorship/annotations/censorship.yml:11: info [span.resolved] A-no-harm argument line 7: "Freedom of speech is never … it causes harm to others" (117 chars)
+method/examples/censorship/annotations/censorship.yml:16: info [span.resolved] A-racial-hatred argument line 7: "we all recognise the value … against incitement to racial hatred." (92 chars)
+method/examples/censorship/annotations/censorship.yml:21: info [span.resolved] C-censorship claim line 7: "it is not the case … censorship is wrong in principle" (56 chars)
+method/examples/censorship/annotations/censorship.yml:25: info [span.resolved] A-sex-violence argument line 9: "Certain types of literature or … matter what their artistic merit." (352 chars)
+method/examples/censorship/annotations/censorship.yml:30: info [span.resolved] S-con section line 11: "## Con Censorship is wrong … individual's personality is formed first." (823 chars)
+method/examples/censorship/annotations/censorship.yml:36: info [span.resolved] A-freedom-of-speech argument line 13: "Censorship is wrong in principle. … a free and civilized society." (193 chars)
+method/examples/censorship/annotations/censorship.yml:41: info [span.resolved] A-inclusive-debate argument line 13: "Censorship such as legislation against … into open and rational debate." (232 chars)
+method/examples/censorship/annotations/censorship.yml:46: info [span.resolved] A-causal-link argument line 15: "In fact, the link between … individual's personality is formed first." (386 chars)
+method/examples/censorship/reconstructions/arguments/no-harm-trumps-freedom-of-speech.argdown: info [formalization.skipped] <No-Harm trumps Freedom-of-Speech>: not formalized, skipped (spec: formalize: selected)
+method/examples/censorship: info [judgment.synopsis] Do section summaries capture central theses and reasons without adding or suppressing claims?
+method/examples/censorship: info [judgment.annotation] Do annotated spans genuinely play the argumentative role they are tagged with, with fitting boundaries?
+method/examples/censorship: info [judgment.annotation] Are non-argumentative passages left unlabelled and both supporting and attacking moves annotated?
+method/examples/censorship: info [judgment.map] Do claim nodes restate the corpus faithfully, including strength and qualifications?
+method/examples/censorship: info [judgment.map] Do edges track support and attack relations the corpus indicates, not mere topical association?
+method/examples/censorship: info [judgment.reconstruction] Can each premise and conclusion be traced to passages in the corpus?
+method/examples/censorship: info [judgment.reconstruction] Are unexpressed premises marked as such and reasonably attributable to the author?
+method/examples/censorship: info [judgment.reconstruction] Does the inferential structure mirror how the text argues, without orphaned or idle steps?
+method/examples/censorship/reconstructions/map.argdown: info [alignment.grounded] support edge <Argument from racial hatred> +> [Censorship] (line 70) is grounded without declared relations: source and target are the same statement
+method/examples/censorship/reconstructions/map.argdown: info [alignment.grounded] attack edge <Argument from Freedom of Speech> -> [Censorship] (line 74) is grounded by `[Untitled 3] >< [Censorship]` (method/examples/censorship/reconstructions/arguments/argument-from-freedom-of-speech.argdown:32)
+method/examples/censorship/reconstructions/map.argdown: info [alignment.grounded] attack edge <No-Harm trumps Freedom-of-Speech> -> [Absolute Freedom of Speech] (line 78) is grounded by `[Untitled 3] -> [Absolute Freedom of Speech]` (method/examples/censorship/reconstructions/arguments/no-harm-trumps-freedom-of-speech.argdown:13)
+method/examples/censorship/reconstructions/map.argdown: info [alignment.grounded] support edge [Absolute Freedom of Speech] +> <Argument from Freedom of Speech> (line 77) is grounded without declared relations: source and target are the same statement
+method/examples/censorship/reconstructions/map.argdown: info [alignment.relations-unchecked] 3 relation(s) involve unreconstructed arguments, claims not yet in any argument file, or undercuts; grounding not checked
+method/examples/censorship: info [judgment.annotation] E.1: Do map relations mirror the support/attack or objection/reply relations recorded in annotations?
+method/examples/censorship: info [judgment.annotation] E.3: Do annotation roles and reconstruction roles line up, e.g. annotated objections reconstructed as contraries?
+method/examples/censorship: info [judgment.map] E.1: Do map labels and gists parallel the wording and roles of annotated spans and summaries?
+method/examples/censorship: info [judgment.map] E.2: Do argument node gists and reconstruction gists express the same key point?
+method/examples/censorship: info [judgment.map] E.2: Are map support and attack edges backed up by the reconstructions?
+method/examples/censorship: info [judgment.reconstruction] E.2: Does each reconstruction gist correctly summarize its own premise-conclusion structure?
+method/examples/censorship: info [judgment.reconstruction] E.3: Are reconstructed conclusions and premises anchored in annotated spans of matching content and stance?
+method/examples/censorship: info [judgment.reconstruction] E.3: Do annotated argument and section groupings broadly match reconstruction grouping into arguments and sub-arguments?
+{
+  "W": {
+    "name": "Well-formedness (precondition)",
+    "checks": {
+      "corpus lint": "passed",
+      "synopsis lint": "passed",
+      "annotation lint": "passed",
+      "map lint": "passed",
+      "reconstruction lint": "passed",
+      "formalization lint": "passed",
+      "spec lint": "passed",
+      "spec validate": "passed"
+    }
+  },
+  "A": {
+    "name": "Scope",
+    "stats": {
+      "corpus stats": {
+        "total": {
+          "files": 1,
+          "lines": 15,
+          "words": 274
+        },
+        "files": {
+          "method/examples/censorship/corpus/censorship.md": {
+            "lines": 15,
+            "words": 274
+          }
+        }
+      },
+      "annotation stats": {
+        "corpusFiles": 1,
+        "annotatedFiles": 1,
+        "sections": 2,
+        "spans": {
+          "arguments": 6,
+          "claims": 1,
+          "labelled": 7
+        },
+        "relations": {
+          "supports": 2,
+          "attacks": 4
+        },
+        "coverage": 0.8376487053883834,
+        "emptySections": 0
+      },
+      "map stats": {
+        "arguments": 6,
+        "claims": 2,
+        "reconstructed": 3,
+        "supports": 3,
+        "attacks": 4,
+        "components": 1,
+        "isolated": 0,
+        "text": {
+          "files": 5,
+          "lines": 187,
+          "words": 712,
+          "commentLines": 33
+        }
+      },
+      "alignment stats": {
+        "arguments": {
+          "count": 6,
+          "of": 6,
+          "ratio": 1
+        },
+        "claims": {
+          "count": 1,
+          "of": 3,
+          "ratio": 0.3333333333333333
+        },
+        "spans": {
+          "count": 7,
+          "of": 7,
+          "ratio": 1
+        }
+      }
+    }
+  },
+  "B": {
+    "name": "Scale"
+  },
+  "C": {
+    "name": "Exactness",
+    "checks": {
+      "reconstruction validate": "passed",
+      "map validate": "passed"
+    }
+  },
+  "D": {
+    "name": "Accuracy",
+    "checks": {
+      "annotation validate": "passed",
+      "formalization validate": "passed"
+    }
+  },
+  "E": {
+    "name": "Alignment",
+    "checks": {
+      "alignment validate": "passed"
+    },
+    "stats": {
+      "alignment stats": {
+        "arguments": {
+          "count": 6,
+          "of": 6,
+          "ratio": 1
+        },
+        "claims": {
+          "count": 1,
+          "of": 3,
+          "ratio": 0.3333333333333333
+        },
+        "spans": {
+          "count": 7,
+          "of": 7,
+          "ratio": 1
+        }
+      }
+    }
+  },
+  "judgment": {
+    "open": 32
+  }
+}
+all evaluate: passed: checks (0 errors, 0 warnings); 32 judgment questions open, answered by review

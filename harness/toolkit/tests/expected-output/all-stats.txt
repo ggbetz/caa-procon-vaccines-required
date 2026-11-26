@@ -1,0 +1,64 @@
+{
+  "corpus": {
+    "total": {
+      "files": 1,
+      "lines": 15,
+      "words": 274
+    },
+    "files": {
+      "method/examples/censorship/corpus/censorship.md": {
+        "lines": 15,
+        "words": 274
+      }
+    }
+  },
+  "annotation": {
+    "corpusFiles": 1,
+    "annotatedFiles": 1,
+    "sections": 2,
+    "spans": {
+      "arguments": 6,
+      "claims": 1,
+      "labelled": 7
+    },
+    "relations": {
+      "supports": 2,
+      "attacks": 4
+    },
+    "coverage": 0.8376487053883834,
+    "emptySections": 0
+  },
+  "map": {
+    "arguments": 6,
+    "claims": 2,
+    "reconstructed": 3,
+    "supports": 3,
+    "attacks": 4,
+    "components": 1,
+    "isolated": 0,
+    "text": {
+      "files": 5,
+      "lines": 187,
+      "words": 712,
+      "commentLines": 33
+    }
+  },
+  "alignment": {
+    "arguments": {
+      "count": 6,
+      "of": 6,
+      "ratio": 1
+    },
+    "claims": {
+      "count": 1,
+      "of": 3,
+      "ratio": 0.3333333333333333
+    },
+    "spans": {
+      "count": 7,
+      "of": 7,
+      "ratio": 1
+    }
+  }
+}
+all stats: passed (0 errors, 0 warnings)

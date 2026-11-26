@@ -1,0 +1,44 @@
+# Offline checks on Linux, no API keys; work/ is not checked (docs/contributing.md).
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: jetify-com/devbox-install-action@v0.15.0
+        with:
+          enable-cache: true
+
+      - name: Toolchain
+        run: devbox run -- just env-doctor
+
+      - name: Toolkit typecheck
+        run: devbox run -- npm run typecheck --prefix harness/toolkit
+
+      - name: Toolkit tests
+        run: devbox run -- npm test --prefix harness/toolkit
+
+      - name: Golden fixture
+        run: devbox run -- just all-validate --root method/examples/censorship
+
+      - name: Agent definitions
+        run: devbox run -- make -C harness/adapters lint
+
+      - name: opencode config, permission probes
+        run: devbox run -- make -C harness/adapters/opencode-v2 probe
+
+      - name: Devcontainer up to date
+        run: devbox generate devcontainer --force
+
+      - name: Nothing generated or changed
+        run: |
+          git status --porcelain
+          test -z "$(git status --porcelain)"

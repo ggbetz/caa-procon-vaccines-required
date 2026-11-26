@@ -1,0 +1,27 @@
+===
+title: Test - Invalid Formalizations
+description: Test file for check_formalizations_syntax - invalid cases (syntax errors)
+===
+
+# Arguments
+
+<Bad Syntax>: Invalid SMTLIB formula and duplicate declaration.
+
+  (1) All humans are mortal.
+  {
+    formula: "(forall ((x Person)) (=> (Human x) (Mort x)))"
+    declarations:
+      "(declare-sort Person)": "People"
+  }
+  (2) Socrates is human.
+  {
+    formula: "(Human socrates"   // missing closing paren
+    declarations:
+      "(declare-const socrates Person)": "Socrates"
+      "(declare-sort Person)": "Duplicate declaration"
+  }
+  -- {"from": [1, 2], "scheme": "Universal Instantiation"} --
+  (3) Socrates is mortal.
+  {
+    formula: "(Mort socrates)"
+  }

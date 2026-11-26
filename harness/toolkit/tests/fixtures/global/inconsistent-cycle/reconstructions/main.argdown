@@ -1,0 +1,7 @@
+===
+title: inconsistent-cycle
+===
+
+@include(map.argdown)
+@include(arguments/a.argdown)
+@include(arguments/b.argdown)

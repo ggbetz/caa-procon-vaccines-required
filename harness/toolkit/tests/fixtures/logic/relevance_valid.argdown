@@ -1,0 +1,26 @@
+===
+title: Test - Valid Deductive Relevance
+description: Test file for check_deductive_relevance - valid case (all premises necessary)
+===
+
+# Arguments
+
+<And Introduction>: Both premises are necessary for the conjunction.
+
+  (1) Rains.
+  {
+    formula: "Rains"
+    declarations:
+      "(declare-const Rains Bool)": "It rains"
+  }
+  (2) Wet.
+  {
+    formula: "Wet"
+    declarations:
+      "(declare-const Wet Bool)": "The ground is wet"
+  }
+  -- {"from": [1, 2], "scheme": "Conjunction Introduction"} --
+  (3) Rains and Wet.
+  {
+    formula: "(and Rains Wet)"
+  }

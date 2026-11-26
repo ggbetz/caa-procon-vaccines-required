@@ -1,0 +1,22 @@
+===
+title: Test - Valid Inference Tree
+description: Test file for check_inference_tree - valid case
+===
+
+# Arguments
+
+<Modus Ponens>: If P then Q. P. Therefore Q.
+
+  (1) If it rains, the ground is wet.
+  (2) It rains.
+  -- {"from": [1, 2], "scheme": "Modus Ponens"} --
+  (3) The ground is wet.
+
+<Conditional Proof>: If P then (Q and R). Therefore if P then Q.
+
+  (1) If it rains, the ground is wet and the air is humid.
+  -- {"from": [1], "scheme": "Simplification"} --
+  (2) If it rains, the ground is wet.
+    +> [Modus Ponens]
+  -- {"from": [2], "scheme": "Strengthening"} --
+  (3) If it rains, the ground is wet.

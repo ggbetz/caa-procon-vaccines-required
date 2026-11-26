@@ -1,0 +1,212 @@
+{
+  "schema": 1,
+  "id": "ses_df65c5a15ffeG8Pz81hShAczP8",
+  "adapter": {
+    "name": "opencode-v2",
+    "runtime": "opencode 2.2.7"
+  },
+  "template": {
+    "version": "0.2.0",
+    "commit": "abc1234",
+    "dirty": false
+  },
+  "client": "run",
+  "label": "e2e",
+  "started": "2026-11-23T18:20:49Z",
+  "ended": "2026-11-23T18:40:43Z",
+  "human_turns": 1,
+  "sessions": [
+    {
+      "id": "ses_df65c5a15ffeG8Pz81hShAczP8",
+      "parent": null,
+      "role": "project-manager",
+      "title": "e2e 4",
+      "outcome": "failed",
+      "started": "2026-11-23T18:20:49Z",
+      "ended": "2026-11-23T18:40:43Z",
+      "models": {
+        "ki-toolbox-scc/kit.glm-5.3-flash": {
+          "messages": 39,
+          "tokens": {
+            "input": 189234,
+            "output": 14140,
+            "reasoning": 4331,
+            "cache_read": 2035679,
+            "cache_write": 0
+          }
+        }
+      },
+      "tool_calls": 42,
+      "tool_failures": 5,
+      "tool_refusals": 0
+    },
+    {
+      "id": "ses_df65be4e8ffeQbx5nfwic3DrJq",
+      "parent": "ses_df65c5a15ffeG8Pz81hShAczP8",
+      "role": "mapper",
+      "title": "R1 map connectivity round",
+      "outcome": "succeeded",
+      "started": "2026-11-23T18:21:19Z",
+      "ended": "2026-11-23T18:25:42Z",
+      "models": {
+        "ki-toolbox-scc/kit.glm-5.3-flash": {
+          "messages": 39,
+          "tokens": {
+            "input": 266606,
+            "output": 10838,
+            "reasoning": 35940,
+            "cache_read": 2355139,
+            "cache_write": 0
+          }
+        }
+      },
+      "tool_calls": 58,
+      "tool_failures": 0,
+      "tool_refusals": 6
+    },
+    {
+      "id": "ses_df6577e1bffeqCk6FmVFOCF3lp",
+      "parent": "ses_df65c5a15ffeG8Pz81hShAczP8",
+      "role": "reconstructor",
+      "title": "R1 CR-1/CR-2 declared entailments",
+      "outcome": "succeeded",
+      "started": "2026-11-23T18:26:07Z",
+      "ended": "2026-11-23T18:29:14Z",
+      "models": {
+        "ki-toolbox-scc/kit.glm-5.3-flash": {
+          "messages": 26,
+          "tokens": {
+            "input": 120145,
+            "output": 4468,
+            "reasoning": 13637,
+            "cache_read": 734568,
+            "cache_write": 0
+          }
+        }
+      },
+      "tool_calls": 35,
+      "tool_failures": 0,
+      "tool_refusals": 4
+    },
+    {
+      "id": "ses_df654428bffeor8YbfNvNoor4X",
+      "parent": "ses_df65c5a15ffeG8Pz81hShAczP8",
+      "role": "mapper",
+      "title": "R1 mapper round 2 wiring",
+      "outcome": "succeeded",
+      "started": "2026-11-23T18:29:39Z",
+      "ended": "2026-11-23T18:33:49Z",
+      "models": {
+        "ki-toolbox-scc/kit.glm-5.3-flash": {
+          "messages": 33,
+          "tokens": {
+            "input": 179275,
+            "output": 5927,
+            "reasoning": 19331,
+            "cache_read": 1509311,
+            "cache_write": 0
+          }
+        }
+      },
+      "tool_calls": 42,
+      "tool_failures": 0,
+      "tool_refusals": 1
+    },
+    {
+      "id": "ses_df64f0b0dffeDyY0JN8bhtcNOB",
+      "parent": "ses_df65c5a15ffeG8Pz81hShAczP8",
+      "role": "governance-steward",
+      "title": "Connectivity RFC + RFC 0001 erratum",
+      "outcome": "succeeded",
+      "started": "2026-11-23T18:35:21Z",
+      "ended": "2026-11-23T18:39:47Z",
+      "models": {
+        "ki-toolbox-scc/kit.glm-5.3-flash": {
+          "messages": 15,
+          "tokens": {
+            "input": 100124,
+            "output": 5853,
+            "reasoning": 8553,
+            "cache_read": 349231,
+            "cache_write": 0
+          }
+        }
+      },
+      "tool_calls": 18,
+      "tool_failures": 1,
+      "tool_refusals": 1
+    },
+    {
+      "id": "ses_df64c7270ffeKfl03FAfN7RAEW",
+      "parent": "ses_df64f0b0dffeDyY0JN8bhtcNOB",
+      "role": "research-assistant",
+      "title": "Method basis for connectivity RFC",
+      "outcome": "succeeded",
+      "started": "2026-11-23T18:38:11Z",
+      "ended": "2026-11-23T18:39:00Z",
+      "models": {
+        "ki-toolbox-scc/kit.glm-5.3-flash": {
+          "messages": 23,
+          "tokens": {
+            "input": 54155,
+            "output": 2557,
+            "reasoning": 2411,
+            "cache_read": 400782,
+            "cache_write": 0
+          }
+        }
+      },
+      "tool_calls": 39,
+      "tool_failures": 0,
+      "tool_refusals": 0
+    },
+    {
+      "id": "ses_df64a55adffeebFlblpr5IlCWd",
+      "parent": "ses_df65c5a15ffeG8Pz81hShAczP8",
+      "role": "mapper",
+      "title": "RFC 0002 map header + audit",
+      "outcome": "failed",
+      "started": "2026-11-23T18:40:30Z",
+      "ended": "2026-11-23T18:40:42Z",
+      "models": {
+        "ki-toolbox-scc/kit.glm-5.3-flash": {
+          "messages": 6,
+          "tokens": {
+            "input": 23895,
+            "output": 154,
+            "reasoning": 90,
+            "cache_read": 34575,
+            "cache_write": 0
+          }
+        }
+      },
+      "tool_calls": 7,
+      "tool_failures": 0,
+      "tool_refusals": 0
+    },
+    {
+      "id": "ses_df64a55aeffejZ47DIP7oZ3Zri",
+      "parent": "ses_df65c5a15ffeG8Pz81hShAczP8",
+      "role": "governance-steward",
+      "title": "Apply RFC 0002 spec edits",
+      "outcome": "failed",
+      "started": "2026-11-23T18:40:30Z",
+      "ended": "2026-11-23T18:40:39Z",
+      "models": {
+        "ki-toolbox-scc/kit.glm-5.3-flash": {
+          "messages": 4,
+          "tokens": {
+            "input": 6774,
+            "output": 472,
+            "reasoning": 595,
+            "cache_read": 22610,
+            "cache_write": 0
+          }
+        }
+      },
+      "tool_calls": 4,
+      "tool_failures": 0,
+      "tool_refusals": 0
+    }
+  ]
+}

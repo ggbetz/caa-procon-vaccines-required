@@ -1,0 +1,24 @@
+{
+  "$schema": "https://raw.githubusercontent.com/jetify-com/devbox/main/.schema/devbox.schema.json",
+  "packages": [
+    "nodejs@22",
+    "just@latest",
+    "cue@latest",
+    "z3@latest",
+    "libxml2@latest",
+    "uv@latest",
+    "git@latest",
+    "gnumake@latest"
+  ],
+  "env_from": ".env",
+  "shell": {
+    "init_hook": [
+      "for d in harness/toolkit harness/adapters harness/adapters/opencode-v2; do p=\"$DEVBOX_PROJECT_ROOT/$d\"; if [ -f \"$p/package-lock.json\" ] && ! cmp -s \"$p/package-lock.json\" \"$p/node_modules/.installed-lock.json\"; then (cd \"$p\" && npm ci --no-audit --no-fund && cp package-lock.json node_modules/.installed-lock.json); fi; done",
+      "if [ -e \"$DEVBOX_PROJECT_ROOT/.git\" ] && ! git -C \"$DEVBOX_PROJECT_ROOT\" config core.hooksPath >/dev/null; then git -C \"$DEVBOX_PROJECT_ROOT\" config core.hooksPath .githooks; fi",
+      "export PATH=\"$DEVBOX_PROJECT_ROOT/harness/adapters/opencode-v2/bin:$DEVBOX_PROJECT_ROOT/harness/toolkit/bin:$DEVBOX_PROJECT_ROOT/harness/toolkit/node_modules/.bin:$PATH\""
+    ],
+    "scripts": {
+      "opencode": "opencode \"$@\""
+    }
+  }
+}

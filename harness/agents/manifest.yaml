@@ -1,0 +1,151 @@
+# Neutral agent definitions (RFC 0004 §10). Framework config is generated from
+# this file, the prompts in harness/agents/roles/<role>.md and harness/skills/<skill>/SKILL.md;
+# never hand-edit the generated output. Check with `make -C harness/adapters lint`.
+#
+# Autonomy (RFC 0004 D14): every recipe and flag has a role that may use it,
+# except the steps listed under `principal`. The principal is otherwise
+# involved only in onboarding and, if the spec says so
+# (`approve_breaking_changes`), in approving breaking spec changes.
+#
+# Conventions:
+# - Paths are relative to the repository root; a trailing `/` means the whole
+#   directory tree, anything else is one file. `write` covers create, edit
+#   and delete.
+# - `recipes` are just recipe names; `*` matches any characters. Shell access
+#   is exactly `just <allowed recipe> [ARGS]` and nothing else. Permissions
+#   are granted per recipe name, never per flag: repairs are recipes of their
+#   own (`*-fix`), not a `--fix` flag. `--root` is refused by the toolkit for
+#   writing commands, so agents may use it on read-only recipes.
+# - `${VAR}` in strings is an environment variable (see .env.example).
+# - Providers and models are not defined here: they are project config, in
+#   models.yaml at the repository root (RFC 0013).
+
+principal: # steps only the principal runs
+  - env-setup # bootstrap: before any agent can run
+  - corpus-fix # corpus normalization; no agent modifies corpus/
+  - search-index # full rebuild of the search index; searches refresh it themselves
+  - run-log # run logs in runs/ (RFC 0014); no role reads or writes runs/
+  - showcase-export # showcase bundle (RFC 0015); no role reads or writes showcase.yaml or the bundle
+
+mcp: # documentation servers
+  argdown-docs: { url: https://gitmcp.io/argdown/argdown }
+  z3-docs: { url: https://gitmcp.io/z3prover/z3 }
+  smtlib-docs: { url: https://gitmcp.io/SMT-LIB/SMT-LIB-2 }
+  cue-lang-docs: { url: https://gitmcp.io/cue-lang/cue }
+  context7: { command: [npx, -y, "@upstash/context7-mcp", --api-key, "${CONTEXT7_API_KEY}"] }
+
+roles:
+  project-manager:
+    description: Project manager and coordinator for comprehensive argumentation analysis projects
+    mode: primary
+    read: [work/, corpus/, method/guidelines/, method/background/, method/attributes.yaml]
+    write: [work/plan.md, work/LESSONS_LEARNED.md]
+    recipes: [all-*, "*-lint", "*-validate", "*-stats", "*-inspect", plan-init, lessons-init, env-doctor]
+    skills: [validate-alignment, read-annotation, read-argdown, read-markdown]
+    delegates_to: [annotator, mapper, reconstructor, review-lead, governance-steward, research-assistant]
+    todo: true
+
+  onboarding:
+    description: Optional, user-facing onboarding agent; tailors the boilerplate spec to the principal's needs before project work starts
+    mode: primary
+    read: [work/, corpus/, method/]
+    write: [work/spec.md, work/rfcs/0000-project-charter.md, work/tmp/]
+    recipes: [spec-validate, reconstruction-lint, corpus-stats, corpus-inspect]
+    skills: [onboard-project, compile-method-source, read-argdown, read-markdown]
+    delegates_to: [research-assistant]
+    question: true
+    todo: true
+
+  governance-steward:
+    description: Steward of project specifications, RFCs, and governance constraints
+    mode: subagent
+    read: [work/, corpus/, method/guidelines/, method/background/, method/examples/, method/schemas/]
+    write: [work/spec.md, work/rfcs/, work/constraints/, work/tmp/]
+    recipes: [spec-lint, spec-fix, spec-validate, map-lint, map-validate, map-stats, map-inspect, annotation-validate, reconstruction-lint, rfc-new]
+    skills: [compile-method-source, encode-constraints, read-annotation, read-argdown, read-markdown]
+    delegates_to: [research-assistant]
+
+  annotator:
+    description: Annotation specialist for creating and reviewing argumentative annotations
+    mode: subagent
+    read: [work/, corpus/, method/guidelines/, method/examples/, method/schemas/annotation.cue, method/schemas/annotation.xsd]
+    write: [work/synopsis.md, work/annotations/]
+    recipes: [annotation-*, synopsis-lint, alignment-*, corpus-stats, corpus-inspect, map-stats, map-inspect, reconstruction-inspect]
+    skills:
+      - draft-synopsis
+      - partition-into-sections
+      - mark-argumentation
+      - wire-relations
+      - align-annotations
+      - consolidate-artifacts
+      - validate-annotations
+      - validate-alignment
+      - read-annotation
+      - read-markdown
+    delegates_to: [annotator, research-assistant]
+
+  mapper:
+    description: Argdown argument map specialist for creating and reviewing dialectical structures
+    mode: subagent
+    read: [work/, corpus/, method/guidelines/, method/examples/]
+    write: [work/reconstructions/map.argdown]
+    recipes: [map-lint, map-validate, map-export, map-stats, map-inspect, alignment-*, annotation-stats, corpus-inspect, reconstruction-inspect]
+    skills:
+      - sketch-argument-map
+      - split-merge-argument-nodes
+      - group-subdebates
+      - differentiate-theses
+      - refine-node-wording
+      - reconcile-relations
+      - align-map
+      - consolidate-artifacts
+      - validate-argdown
+      - validate-alignment
+      - read-argdown
+      - read-markdown
+    delegates_to: [research-assistant]
+    mcp: [argdown-docs]
+
+  reconstructor:
+    description: Argdown logical analysis specialist for creating and reviewing argument reconstructions
+    mode: subagent
+    read: [work/, corpus/, method/guidelines/, method/examples/]
+    write: [work/reconstructions/main.argdown, work/reconstructions/arguments/]
+    recipes: [reconstruction-lint, reconstruction-validate, reconstruction-inspect, formalization-*, map-lint, map-validate, map-inspect, map-stats, alignment-*, annotation-stats, corpus-inspect]
+    skills:
+      - reconstruct-first-pcs
+      - refine-inference-tree
+      - revise-validity-relevance
+      - split-merge-arguments
+      - formalize-smtlib
+      - check-premise-plausibility
+      - check-dialectical-function
+      - align-reconstruction
+      - consolidate-artifacts
+      - validate-argdown
+      - validate-inferences
+      - validate-alignment
+      - read-argdown
+      - read-markdown
+    delegates_to: [reconstructor, research-assistant]
+    mcp: [argdown-docs]
+
+  review-lead:
+    description: Orchestrate quality reviews and mechanical checks for argumentation analyses
+    mode: subagent
+    read: [work/, corpus/, method/guidelines/, method/examples/, method/attributes.yaml]
+    write: []
+    recipes: [all-*, "*-lint", "*-validate", "*-stats", "*-inspect", map-export, reconstruction-screen, map-screen]
+    skills: [validate-annotations, validate-argdown, validate-inferences, validate-alignment, read-screens, read-annotation, read-argdown, read-markdown]
+    delegates_to: [annotator, mapper, reconstructor, research-assistant]
+
+  research-assistant:
+    description: Research assistant with access to project files, external docs, and web
+    mode: subagent
+    read: [work/, corpus/, method/]
+    write: [work/tmp/]
+    recipes: ["*-stats", "*-inspect", search-corpus, search-method, search-work]
+    skills: [critique-caa, read-annotation, read-argdown, read-markdown]
+    delegates_to: [research-assistant]
+    mcp: [argdown-docs, z3-docs, smtlib-docs, cue-lang-docs, context7]
+    web: true

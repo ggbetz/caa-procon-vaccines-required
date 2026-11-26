@@ -1,0 +1,13 @@
+# Showcase metadata (RFC 0015 §3). Copy to the repository root as
+# showcase.yaml, fill in, commit; then tag HEAD showcase-<n> and run
+# `just showcase-export`. One entry under `corpus` per file in corpus/.
+title: <Question or topic of the debate>
+summary: >-
+  <One or two sentences: what was analysed, from which source.>
+topics: [<topic>, <topic>]
+language: en
+authors: [{ name: <Name>, role: principal }]
+corpus:
+  <file>.md:
+    citation: '<Author. "Title". Publisher, date.>'
+    url: <https://…>   # optional

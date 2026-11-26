@@ -1,0 +1,39 @@
+#!/bin/sh
+# Runs the checks for the staged paths (docs/contributing.md). Checks the
+# working tree, not the index. Skip once: git commit --no-verify
+set -e
+
+ROOT="$(git rev-parse --show-toplevel)"
+if [ "$DEVBOX_PROJECT_ROOT" != "$ROOT" ]; then
+  exec devbox run --quiet -- "$ROOT/.githooks/pre-commit" "$@"
+fi
+cd "$ROOT"
+
+STAGED="$(git diff --cached --name-only --diff-filter=ACMR)"
+touched() { printf '%s\n' "$STAGED" | grep -Eq "$1"; }
+staged() { printf '%s\n' "$STAGED" | grep -E "$1" || true; }
+step() { printf '\npre-commit: %s\n' "$*"; "$@"; }
+
+if touched '^harness/(agents|skills|adapters)/|^justfile$|^docs/recipes\.md$|^models\.yaml$|^\.env\.example$'; then
+  step make -s -C harness/adapters lint
+  step make -s -C harness/adapters/opencode-v2 test
+fi
+if touched '^harness/toolkit/'; then
+  step npm run typecheck --silent --prefix harness/toolkit
+  step npm test --silent --prefix harness/toolkit
+fi
+if touched '^devbox\.(json|lock)$'; then
+  devbox generate devcontainer --force >/dev/null
+  if ! git diff --quiet -- .devcontainer; then
+    echo "pre-commit: .devcontainer was out of date and has been regenerated; review and stage it" >&2
+    exit 1
+  fi
+fi
+
+if touched '^work/constraints/'; then step just spec-lint; fi
+if touched '^work/spec\.md$'; then step just spec-validate; fi
+if touched '^work/synopsis\.md$'; then step just synopsis-lint; fi
+if touched '^work/reconstructions/(main|map)\.argdown$'; then step just map-lint; fi
+ARGS="$(staged '^work/reconstructions/arguments/.*\.argdown$')"
+# shellcheck disable=SC2086 # one path per word: argument files are named by slug
+if [ -n "$ARGS" ]; then step just reconstruction-lint $ARGS; fi

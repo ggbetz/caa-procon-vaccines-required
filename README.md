@@ -2,13 +2,27 @@
 
 <img src="docs/assets/logo.png" alt="Argunauts logo" width="120"/>
 
-# Argunauts: [YOUR_PROJECT_TITLE]
+# Argunauts: Shots Required?
 
 [![ci](https://github.com/debatelab/argunauts-starter/actions/workflows/ci.yml/badge.svg)](https://github.com/debatelab/argunauts-starter/actions/workflows/ci.yml)
 [![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue.svg)](LICENSE)
 [![Open in GitHub Codespaces](https://img.shields.io/badge/open%20in-Codespaces-24292f?logo=github)](https://codespaces.new/debatelab/argunauts-starter)
 
 </div>
+
+## About this repository
+
+A comprehensive argumentation analysis of the ProCon.org debate **"Should Vaccines Be Required for Children?"**, the sample debate that ships with the argunauts-starter template.
+
+**Source.** [`corpus/vaccines.md`](corpus/vaccines.md): the debate's background section and 14 of its 19 pro and con arguments, verbatim (ProCon.org, last updated 15 Dec. 2021; [archived copy](https://web.archive.org/web/20220308134119/https://vaccines.procon.org/)). The arguments are reordered and lack their Pro/Con labels, so the agents have to work out each argument's stance and dialectical role from the text alone.
+
+**What's in the debate.** Eight arguments for mandatory childhood vaccination (lives saved, herd immunity, the persistence of vaccine-preventable diseases, protection of future generations, expert consensus on safety, cost savings for families and for society, the eradication record) and six against (religious freedom, parental medical autonomy, side effects, distrust of pharmaceutical companies and regulators, the near-disappearance of the target diseases, the claimed superiority of natural immunity). Several pairs clash directly, for example "diseases have essentially disappeared" against "vaccine-preventable diseases have not disappeared".
+
+**Setup.** Template defaults: the *systematic* profile in [`work/spec.md`](work/spec.md), with model configuration in `models.local.yaml` (gitignored). Results go to [`work/`](work/) as described under [Check the results](#7-check-the-results) below.
+
+**Licence note.** The corpus text is reprinted in line with ProCon.org reuse policy and is not covered by this repository's AGPL-3.0 licence.
+
+---
 
 > [!WARNING]
 > Early development.

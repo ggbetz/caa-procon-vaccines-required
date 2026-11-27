@@ -2,7 +2,7 @@
 
 <img src="docs/assets/logo.png" alt="Argunauts logo" width="120"/>
 
-# Argunauts: Shots Required?
+# Argunauts: "Should Vaccines Be Required for Children?"
 
 [![ci](https://github.com/debatelab/argunauts-starter/actions/workflows/ci.yml/badge.svg)](https://github.com/debatelab/argunauts-starter/actions/workflows/ci.yml)
 [![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue.svg)](LICENSE)

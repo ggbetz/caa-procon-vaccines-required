@@ -1,0 +1,12 @@
+# Showcase metadata (RFC 0015 §3).
+title: Should Vaccines Be Required for Children?
+summary: >-
+  Comprehensive argumentation analysis of 14 pro and con arguments from the
+  ProCon.org debate on mandatory childhood vaccination (2021 version).
+topics: [vaccination, public health, individual liberty]
+language: en
+authors: [{ name: Gregor Betz, role: principal }]
+corpus:
+  vaccines.md:
+    citation: 'ProCon.org. "Should Vaccines Be Required for Children?". ProCon.org, last updated 15 Dec. 2021.'
+    url: https://web.archive.org/web/20220308134119/https://vaccines.procon.org/

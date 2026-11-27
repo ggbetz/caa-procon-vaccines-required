@@ -12,7 +12,7 @@
 
 ## About this repository
 
-A comprehensive argumentation analysis of the ProCon.org debate **"Should Vaccines Be Required for Children?"**, the sample debate that ships with the argunauts-starter template.
+A comprehensive argumentation analysis of the ProCon.org debate **"Should Vaccines Be Required for Children?"**, the sample debate that ships with the [argunauts-starter template](https://github.com/debatelab/argunauts-starter).
 
 **Source.** [`corpus/vaccines.md`](corpus/vaccines.md): the debate's background section and 14 of its 19 pro and con arguments, verbatim (ProCon.org, last updated 15 Dec. 2021; [archived copy](https://web.archive.org/web/20220308134119/https://vaccines.procon.org/)). The arguments are reordered and lack their Pro/Con labels, so the agents have to work out each argument's stance and dialectical role from the text alone.
 

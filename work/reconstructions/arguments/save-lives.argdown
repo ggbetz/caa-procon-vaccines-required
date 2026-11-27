@@ -1,0 +1,27 @@
+/*
+  Logical reconstruction: <Save Lives>.
+  Owned by: reconstructor. Included from main.argdown; gist defined in map.argdown.
+  First PCS (M2). Corpus lines 26-27. Annotation: A-save-lives
+  (claim span C-save-lives: "Vaccines can save children's lives.").
+  Scheme: induction from evidence (effectiveness and mortality statistics).
+  Premise (6) is the unexpressed bridging premise (same style as the
+  still-necessary bridging premise, Maxim 25) that the state should require
+  vaccination that saves children's lives; the corpus argues for vaccination
+  broadly, so the link to *requiring* it is implicit.
+  The conclusion mirrors still-necessary.argdown: a two-part conclusion whose
+  first part is the claim node and whose second part grounds the +> edge to
+  the thesis.
+*/
+
+<Save Lives> {implicit_premises: [6]}
+
+(1) The American Academy of Pediatrics states that "most childhood vaccines are 90%-99% effective in preventing disease."
+(2) According to Shot@Life, a United Nations Foundation partner organization, vaccines save 2.5 million children from preventable diseases every year, which equates to roughly 285 children saved every hour.
+(3) The Centers for Disease Control (CDC) estimated that childhood immunization prevented about 419 million illnesses, 26.8 million hospitalizations, and 936,000 early deaths of children born between 1994 and 2018.
+(4) The measles vaccine has decreased childhood deaths from measles by 74%.
+-- {"from": [1,2,3,4], "scheme": "Induction from evidence (effectiveness, mortality reduction)"} --
+(5) [Vaccination Saves Lives]: Vaccination is highly effective at preventing disease and saves children's lives.
+(6) The state should require vaccination that saves children's lives.
+-- {"from": [5,6], "scheme": "practical syllogism (bridging premise on state action)"} --
+(7) Requiring vaccination saves children's lives, and vaccines should be required for children.
+  +> [Mandates Justified]

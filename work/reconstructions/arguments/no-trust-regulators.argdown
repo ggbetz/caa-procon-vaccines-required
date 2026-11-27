@@ -1,0 +1,75 @@
+/*
+  Logical reconstruction: <No Trust in Regulators>.
+  Owned by reconstructor. Included from main.argdown; gist defined in map.argdown.
+  First PCS (M2). Corpus lines 22-23. Annotation: A-no-trust
+  (claim span C-no-trust: "The pharmaceutical companies, FDA, and CDC
+  should not be trusted to make and regulate safe vaccines.").
+  Scheme: induction from track record + conflict-of-interest argument.
+  Premise (5) is the unexpressed bridging premise that turns the
+  distrust conclusion into an undercutting attack on <Medical Consensus
+  on Safety>'s authority premise ([Regulator Authority], premise (2)); the
+  attack edge is grounded by the declared relation
+  [Regulators Unreliable] -> [Regulator Authority].
+  Formalized (SMT-LIB, propositional). Formalization choices:
+  - The formalization exposed a missing premise: the step from the track
+    record (1)-(3) to (5) is an induction that needs an inductive bridging
+    premise. New implicit premise (4) supplies it: organizations driven by
+    profit, with serious conflicts of interest and a record of licensing
+    vaccines later pulled for safety problems, cannot be trusted to make and
+    regulate safe vaccines. implicit_premises updated accordingly.
+  - The undercut structure is preserved in the formalization: the attack
+    does not go through the truth of "vaccines are safe" (no premise here
+    denies it) but through the reliability of the assurance chain — premise
+    (6) makes the reliability of the organizations' safety statements
+    depend on their trustworthiness, so the distrust conclusion defeats the
+    authority premise of <Medical Consensus on Safety> rather than its
+    conclusion. Per the method guidelines, undercuts are not mechanically
+    checked; the declared relation [Regulators Unreliable] ->
+    [Regulator Authority] is left unformalized on the target side (it
+    renders as a plain attack in the sketch-stage map).
+*/
+
+<No Trust in Regulators> {implicit_premises: [4, 6]}
+
+(1) The primary goal of pharmaceutical companies is to sell drugs and make a profit.
+{
+  formula: "profit"
+  declarations:
+    "(declare-const profit Bool)": "the primary goal of pharmaceutical companies is to sell drugs and make a profit"
+}
+(2) Top CDC personnel go to work for vaccine makers when they leave, a revolving door that creates serious conflicts of interest and perverts incentives that compromise integrity (Rep. William Posey, Apr. 8, 2014 interview); Julie Gerberding, President of Merck Vaccines, was the CDC director from 2002-2009.
+{
+  formula: "revolving"
+  declarations:
+    "(declare-const revolving Bool)": "top CDC personnel move to work for vaccine makers when they leave, creating serious conflicts of interest that compromise integrity"
+}
+(3) The FDA has licensed vaccines that later had to be pulled from the market after safety problems emerged: LYMErix, a vaccine for Lyme disease, was licensed by the FDA and marketed for almost four years before being pulled after class action lawsuits over a potential causal relationship to autoimmune arthritis; Rotashield, a vaccine for rotavirus, was pulled by the manufacturer nine months after introduction after it was discovered that it might have contributed to higher instances of intussusception (bowel obstruction).
+{
+  formula: "pulled"
+  declarations:
+    "(declare-const pulled Bool)": "the FDA has licensed vaccines that later had to be pulled from the market after safety problems emerged"
+}
+(4) Organizations that are driven by profit, have serious conflicts of interest, and have licensed vaccines that later had to be pulled from the market after safety problems emerged cannot be trusted to make and regulate safe vaccines.
+{
+  formula: "(=> (and profit revolving pulled) untrustworthy)"
+  declarations:
+    "(declare-const untrustworthy Bool)": "the pharmaceutical companies, FDA, and CDC cannot be trusted to make and regulate safe vaccines"
+}
+-- {"from": [1,2,3,4], "scheme": "Induction from track record (profit motive, conflicts of interest, past withdrawals)"} --
+(5) The pharmaceutical companies, FDA, and CDC cannot be trusted to make and regulate safe vaccines.
+{
+  formula: "untrustworthy"
+}
+(6) The safety assurances the pro side relies on are only as reliable as the trustworthiness of the organizations making and regulating the vaccines; in particular, the major medical organizations' statements that vaccines are safe are only as reliable as the trustworthiness of the pharmaceutical companies, the FDA, and the CDC.
+{
+  formula: "(=> untrustworthy unreliable)"
+  declarations:
+    "(declare-const unreliable Bool)": "the major medical organizations' statements that vaccines are safe are unreliable"
+}
+-- {"from": [5,6], "scheme": "Undercutting (distrust of the source of the assurances)"} --
+(7) [Regulators Unreliable]: The major medical organizations' statements that vaccines are safe are unreliable.
+{
+  formula: "unreliable"
+}
+  -> <Medical Consensus on Safety>
+  -> [Regulator Authority]

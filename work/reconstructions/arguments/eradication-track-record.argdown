@@ -1,0 +1,29 @@
+/*
+  Logical reconstruction: <Eradication Track Record>.
+  Owned by: reconstructor. Included from main.argdown; gist defined in map.argdown.
+  First PCS (M3). Corpus lines 38-39. Annotation: A-eradication
+  (claim span C-eradication: "Vaccines eradicated smallpox and have nearly
+  eradicated other diseases such as polio.").
+  Scheme: induction from evidence (eradication track record). The map draws
+  three edges from this argument: attacks on <Still Necessary> and
+  <Diseases Disappeared>, and support of the thesis. The final conclusion
+  (4) carries all three relations: it contradicts [Not Disappeared]
+  (Still Necessary's premise that the diseases have not disappeared) and
+  [No Local Disease No Vaccination] (Diseases Disappeared's bridging premise),
+  while supporting [Mandates Justified] — the disappearance is credited to
+  vaccination itself, so it gives no reason to stop vaccinating.
+  Premise (3) is the unexpressed bridging premise (same style as the
+  still-necessary bridging premise) that the state may require vaccination
+  that is necessary and has a proven eradication track record.
+*/
+
+<Eradication Track Record> {implicit_premises: [3]}
+
+(1) [Eradicated By Vaccination]: Vaccines eradicated smallpox and have nearly eradicated other diseases such as polio: children are no longer vaccinated against smallpox because the disease no longer exists due to vaccination (the last case in the United States was 1948; the last in the world was 1977 in Somalia); in 2012 there were no reported cases of polio or smallpox; and according to UNICEF there were 500 cases of polio in 2014 worldwide (only in Afghanistan, Nigeria, and Pakistan), down from 350,000 cases in 1988, thanks to vaccination programs.
+(2) [Diseases Down 99 Percent Because Of Vaccination]: In the twentieth century, diphtheria killed 21,053 people yearly, measles 530,217, mumps 162,344, rubella 47,745, and Hib 20,000 in the United States; by 2012 each of these diseases was decreased by 99% because of vaccinations.
+(3) The state may require vaccination that is necessary and has a proven track record of eradicating disease.
+-- {"from": [1,2,3], "scheme": "Induction from evidence (eradication track record) + bridging premise (necessity and track record)"} --
+(4) [Eradication Due To Vaccination]: Vaccine-preventable diseases have essentially disappeared in the United States because vaccination itself eradicated smallpox and nearly eradicated polio; they still warrant vaccination, and vaccines should be required for children.
+  +> [Mandates Justified]
+  -> [Not Disappeared]
+  -> [No Local Disease No Vaccination]

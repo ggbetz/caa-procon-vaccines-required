@@ -20,6 +20,8 @@ A comprehensive argumentation analysis of the ProCon.org debate **"Should Vaccin
 
 **Setup.** Template defaults: the *systematic* profile in [`work/spec.md`](work/spec.md), with model configuration in `models.local.yaml` (gitignored). Results go to [`work/`](work/) as described under [Check the results](#7-check-the-results) below.
 
+**Results.** Complete: `just all-validate` passes (13 checks, 0 errors) and all milestones in [`work/plan.md`](work/plan.md) are closed. The [argument map](work/reconstructions/map.argdown) organizes all 14 arguments (8 pro, 6 con) around a coined central claim, `[Mandates Justified]`, in one connected component. Besides the direct supports and attacks on the thesis, it captures two local controversies: whether the target diseases have disappeared, and whether official safety assurances can be trusted. All 14 arguments are [reconstructed](work/reconstructions/arguments/) as premise–conclusion structures grounding every map edge; four of them (Religious Freedom, Herd Immunity, Medical Consensus on Safety, No Trust in Regulators) are formalized and checked for validity with Z3. The framing of the debate around mandates, rather than vaccination in general, is recorded in [RFC 0001](work/rfcs/0001-framing-decision-mandate-thesis-coined-central-claim-and-side-assignment.md). The run took one unattended session (27 agent sessions, 37 minutes); logs are in [`runs/`](runs/). Known weaknesses: the reconstruction of Eradication Track Record is loose, and the corpus claim spans are not yet cross-linked to the map.
+
 **Licence note.** The corpus text is reprinted in line with ProCon.org reuse policy and is not covered by this repository's AGPL-3.0 licence.
 
 ---

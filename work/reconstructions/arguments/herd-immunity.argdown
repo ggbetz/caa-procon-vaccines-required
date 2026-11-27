@@ -1,0 +1,85 @@
+/*
+  Logical reconstruction: <Herd Immunity>.
+  Owned by reconstructor. Included from main.argdown; gist defined in map.argdown.
+  Refined inference tree (M3): (1)-(4)→(5) decomposed into smallest steps with
+  intermediate conclusions (4), (7), (8); bridging empirical/normative premises
+  (5), (6), (9) explicit and marked implicit. Corpus lines 30-31.
+  Annotation: A-herd-immunity (claim span C-herd-immunity: "Vaccines protect
+  the 'herd.'"). Scheme: consequentialist (harm prevention to third parties).
+  Formalized (SMT-LIB, propositional). Formalization choices:
+  - Atoms: req = "vaccination is required for children"; met / below = "community
+    coverage meets / falls below the herd-immunity threshold"; prot = "the
+    community's members, including the unvaccinatable, are protected from
+    vaccine-preventable diseases"; harm = "the unvaccinatable suffer serious
+    harm from vaccine-preventable diseases"; should_req = "vaccines should be
+    required for children".
+  - (1) is read as: if the unvaccinatable are not protected (only the
+    vaccination of others — herd immunity — can protect them), they suffer
+    serious harm from vaccine-preventable diseases.
+  - (5) is read as: if vaccination is not required, individual refusal lowers
+    coverage below the threshold.
+  - (7) is read as: requiring vaccination protects the unvaccinatable, and
+    without the requirement they are not protected (so (5) does work).
+  - (9) is strengthened from "may require" to "should require": the corpus's
+    harm-prevention principle warrants requiring; as stated, "may" would not
+    yield the deontic conclusion (10). Bridging premise (9) remains implicit.
+*/
+
+<Herd Immunity> {implicit_premises: [5, 6, 9]}
+
+(1) Children and adults who cannot be vaccinated (because they are too young, immune-compromised, or undergoing chemotherapy) rely on herd immunity to prevent contraction of vaccine-preventable diseases: only the vaccination of others can protect them, so if they are not protected by herd immunity, they suffer serious harm from vaccine-preventable diseases.
+{
+  formula: "(=> (not prot) harm)"
+  declarations:
+    "(declare-const prot Bool)": "the community's members, including the unvaccinatable, are protected from vaccine-preventable diseases"
+    "(declare-const harm Bool)": "the unvaccinatable suffer serious harm from vaccine-preventable diseases"
+}
+(2) When a community's vaccination coverage falls below the herd-immunity threshold, that community is not protected from outbreaks of vaccine-preventable diseases: in 2011, 49 US states did not meet the 92-94% herd immunity threshold for pertussis, resulting in a 2012 outbreak that sickened 48,277 people.
+{
+  formula: "(=> below (not prot))"
+  declarations:
+    "(declare-const below Bool)": "a community's vaccination coverage falls below the herd-immunity threshold"
+}
+(3) When a community's vaccination coverage meets the herd-immunity threshold, that community is protected from outbreaks of vaccine-preventable diseases: in 2005, an unvaccinated Amish girl contracted polio and spread it to four other unvaccinated children, but there was no polio outbreak because the community met the herd immunity threshold.
+{
+  formula: "(=> met prot)"
+  declarations:
+    "(declare-const met Bool)": "a community's vaccination coverage meets the herd-immunity threshold"
+}
+-- {"from": [2, 3], "scheme": "generalization from evidence"} --
+(4) Herd immunity protects a community's members, including those who cannot themselves be vaccinated, from vaccine-preventable diseases when the community's vaccination coverage meets the herd-immunity threshold, and fails to protect them when the coverage falls below it.
+{
+  formula: "(and (=> met prot) (=> below (not prot)))"
+}
+(5) If vaccination is not required, individual refusal of vaccination tends to lower a community's vaccination coverage below the herd-immunity threshold.
+{
+  formula: "(=> (not req) below)"
+  declarations:
+    "(declare-const req Bool)": "vaccination is required for children"
+}
+(6) Requiring vaccination raises a community's vaccination coverage to at least the herd-immunity threshold, so if vaccination is required, the community's coverage meets the herd-immunity threshold.
+{
+  formula: "(=> req met)"
+}
+-- {"from": [4, 5, 6], "scheme": "consequentialist (protection of third parties)"} --
+(7) Requiring vaccination protects third parties (the unvaccinatable) from vaccine-preventable diseases — and without the requirement, the unvaccinatable are not protected.
+{
+  formula: "(and (=> req prot) (=> (not req) (not prot)))"
+}
+-- {"from": [7, 1], "scheme": "necessity (sole protection of the unvaccinatable)"} --
+(8) Requiring vaccination is necessary to prevent serious harm to third parties: if vaccination is not required, the unvaccinatable suffer serious harm from vaccine-preventable diseases.
+{
+  formula: "(=> (not req) harm)"
+}
+(9) The state should require actions that are necessary to prevent serious harm to third parties: if not requiring vaccination would result in serious harm to third parties and requiring vaccination would protect them from it, the state should require vaccination.
+{
+  formula: "(=> (and (=> (not req) harm) (=> req prot)) should_req)"
+  declarations:
+    "(declare-const should_req Bool)": "vaccines should be required for children"
+}
+-- {"from": [7, 8, 9], "scheme": "Bridging premise (harm prevention to third parties)"} --
+(10) Vaccines should be required for children.
+{
+  formula: "should_req"
+}
+  +> [Mandates Justified]

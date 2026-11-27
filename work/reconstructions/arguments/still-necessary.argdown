@@ -1,0 +1,26 @@
+/*
+  Logical reconstruction: <Still Necessary>.
+  Owned by: reconstructor. Included from main.argdown; gist defined in map.argdown.
+  First PCS (M3). Corpus lines 16-17. Annotation: A-still-necessary
+  (claim span C-still-necessary: "Vaccine-preventable diseases have not
+  disappeared so vaccination is still necessary.").
+  Scheme: induction from evidence (prevalence, importation, global mortality),
+  serving as a direct rebuttal of <Diseases Disappeared>: the conclusion (6)
+  contradicts that argument's premise [Diseases Essentially Disappeared].
+  Premise (5) is the unexpressed bridging premise (same style as the
+  herd-immunity bridging premise) that the state may require vaccination
+  that is still necessary and protects third parties; the corpus argues for
+  vaccination broadly, so the link to *requiring* it is implicit.
+*/
+
+<Still Necessary> {implicit_premises: [5]}
+
+(1) [Still Endemic Or Imported]: Many vaccine-preventable diseases are still in the United States or "only a plane ride away": polio is still endemic in Afghanistan, Nigeria, and Pakistan (415, 103, and 10 cases respectively between Jan. 2014 and May 14, 2019), and the polio virus can be incubated by a person without symptoms for years, who can then accidentally infect an unvaccinated child (or adult) in whom the virus can mutate into its paralytic form and spread amongst unvaccinated people.
+(2) Vaccine-preventable diseases are being imported into the United States: between Jan. 1, 2019 and May 17, 2019, there were 880 individual measles cases reported in 24 states, of which 44 cases were directly imported from 12 other countries.
+(3) Globally, vaccine-preventable diseases still claim many children's lives: UNICEF reported that each year 453,000 children die from rotavirus, 476,000 from pneumococcus, 199,000 from Hib, 195,000 from pertussis, 118,000 from measles, and 60,000 from tetanus.
+(4) [Not Disappeared]: Vaccine-preventable diseases have not disappeared, so vaccination against them is still necessary.
+(5) The state may require vaccination that is still necessary and protects third parties (the unvaccinatable and children exposed through imported cases).
+-- {"from": [1,2,3,4,5], "scheme": "Induction from evidence (prevalence, importation, global mortality) + bridging premise (necessity and third-party protection)"} --
+(6) [Require Still Necessary Vaccination]: There is a reason to vaccinate against vaccine-preventable diseases, and vaccines should be required for children.
+  +> [Mandates Justified]
+  -> [Diseases Essentially Disappeared]

@@ -11,3 +11,17 @@ owner: reconstructor
 */
 
 @include(map.argdown)
+@include(arguments/religious-freedom.argdown)
+@include(arguments/herd-immunity.argdown)
+@include(arguments/medical-consensus-safety.argdown)
+@include(arguments/no-trust-regulators.argdown)
+@include(arguments/diseases-disappeared.argdown)
+@include(arguments/still-necessary.argdown)
+@include(arguments/protect-future-generations.argdown)
+@include(arguments/no-government-intervention.argdown)
+@include(arguments/serious-side-effects.argdown)
+@include(arguments/save-lives.argdown)
+@include(arguments/time-money.argdown)
+@include(arguments/economic-benefits.argdown)
+@include(arguments/natural-immunity.argdown)
+@include(arguments/eradication-track-record.argdown)

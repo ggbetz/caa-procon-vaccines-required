@@ -1,0 +1,135 @@
+---
+source: corpus/vaccines.md
+---
+- kind: section
+  id: S-background
+  title: Background
+  summary: 'Title and background framing: recent COVID-19 mandate policy (LAUSD, Governor Newsom), the regulatory landscape (CDC-recommended doses, state requirements and exemptions), and one-sentence summaries of the proponents'' and opponents'' overall positions.'
+  regex: '^# Should Vaccines Be Required for Children\?'
+- kind: section
+  id: S-debate
+  title: Debate
+  summary: Fourteen arguments in alternating anti-required and pro-required order, each opening with a thesis sentence followed by empirical or testimonial support; covers religious freedom, disease prevalence, parental autonomy, regulatory distrust, side effects, and the pro-side safety, lives-saved, herd-immunity, economic, and eradication evidence.
+  regex: '^\*\*Debate\*\*'
+  children:
+    - kind: claim
+      id: C-religious-freedom
+      regex: 'Mandatory vaccines infringe upon constitutionally protected religious freedoms\.'
+    - kind: argument
+      id: A-religious-freedom
+      regex: 'Several religions oppose.*?be honored by all authorities\.'
+      supports: [C-religious-freedom]
+      labels: [Religious Freedom]
+    - kind: claim
+      id: C-diseases-disappeared
+      regex: 'Diseases that vaccines target have essentially disappeared\.'
+    - kind: argument
+      id: A-diseases-disappeared
+      regex: 'There is no reason to vaccinate.*?deaths from rubella since 1979\.'
+      supports: [C-diseases-disappeared]
+      labels: [Diseases Disappeared]
+    - kind: claim
+      id: C-still-necessary
+      regex: 'Vaccine-preventable diseases have not disappeared so vaccination is still necessary\.'
+    - kind: argument
+      id: A-still-necessary
+      regex: 'The CDC notes that many vaccine-preventable.*?all vaccine-preventable diseases\.'
+      supports: [C-still-necessary]
+      attacks: [C-diseases-disappeared]
+      labels: [Still Necessary]
+    - kind: claim
+      id: C-protect-future
+      regex: 'Vaccines protect future generations\.'
+    - kind: argument
+      id: A-protect-future
+      regex: 'Vaccinated mothers protect.*?associated with the disease\.'
+      supports: [C-protect-future]
+      labels: [Protect Future Generations]
+    - kind: claim
+      id: C-no-government
+      regex: 'The government should not intervene in personal medical choices\.'
+    - kind: argument
+      id: A-no-government
+      regex: 'Medical decisions for children should be left to the parents or caregivers\..*?the state owns our bodies\.'
+      supports: [C-no-government]
+      labels: [No Government Intervention]
+    - kind: claim
+      id: C-no-trust
+      regex: 'The pharmaceutical companies, FDA, and CDC should not be trusted to make and regulate safe vaccines\.'
+    - kind: argument
+      id: A-no-trust
+      regex: 'The primary goal of pharmaceutical companies.*?higher instances of intussusception \(bowel obstruction\)\.'
+      supports: [C-no-trust]
+      attacks: [A-medical-consensus]
+      labels: [No Trust in Regulators]
+    - kind: claim
+      id: C-serious-side-effects
+      regex: 'Vaccines can cause serious and sometimes fatal side effects\.'
+    - kind: argument
+      id: A-serious-side-effects
+      regex: 'According to the CDC, all vaccines carry.*?in about one or two per million people vaccinated\.'
+      supports: [C-serious-side-effects]
+      labels: [Serious Side Effects]
+    - kind: claim
+      id: C-save-lives
+      regex: 'Vaccines can save children''s lives\.'
+    - kind: argument
+      id: A-save-lives
+      regex: 'The American Academy of Pediatrics states.*?decreased childhood deaths from measles by 74%\.'
+      supports: [C-save-lives]
+      labels: [Save Lives]
+    - kind: claim
+      id: C-medical-consensus
+      regex: 'Major medical organizations state that vaccines are safe\.'
+    - kind: argument
+      id: A-medical-consensus
+      regex: 'These organizations include.*?remarkably safe\.'
+      supports: [C-medical-consensus]
+      attacks: [C-serious-side-effects]
+      labels: [Medical Consensus on Safety]
+    - kind: claim
+      id: C-herd-immunity
+      regex: 'Vaccines protect the .herd\.'
+    - kind: argument
+      id: A-herd-immunity
+      regex: 'Herd immunity \(or community immunity\).*?there was no polio outbreak\.'
+      supports: [C-herd-immunity]
+      labels: [Herd Immunity]
+    - kind: claim
+      id: C-time-money
+      regex: 'Vaccines save children and their parents time and money\.'
+    - kind: argument
+      id: A-time-money
+      regex: 'Vaccines cost less in time and money.*?available to children and adults without copay\.'
+      supports: [C-time-money]
+      labels: [Time and Money]
+    - kind: claim
+      id: C-economic-benefits
+      regex: 'Vaccines provide economic benefits for society\.'
+    - kind: argument
+      id: A-economic-benefits
+      regex: 'The CDC estimates that vaccinated children.*?55 billion in lifetime productivity loss because of death\.'
+      supports: [C-economic-benefits]
+      labels: [Economic Benefits]
+    - kind: claim
+      id: C-natural-immunity
+      regex: 'Vaccines are unnatural, and natural immunity is more effective than vaccination\.'
+    - kind: argument
+      id: A-natural-immunity
+      regex: 'Even pro-vaccine organizations state.*?Vaccines are an artificial thing\.'
+      supports: [C-natural-immunity]
+      labels: [Natural Immunity]
+    - kind: claim
+      id: C-eradication
+      regex: 'Vaccines eradicated smallpox and have nearly eradicated other diseases such as polio\.'
+    - kind: argument
+      id: A-eradication
+      regex: 'Children are no longer vaccinated against smallpox.*?decreased by 99% because of vaccinations\.'
+      supports: [C-eradication]
+      attacks: [C-diseases-disappeared]
+      labels: [Eradication Track Record]
+- kind: section
+  id: S-provenance
+  title: Provenance
+  summary: 'Source note: the text is a ProCon.org excerpt (Background and 14 of 19 pro/con arguments, reordered, without their Pro/Con labels), reprinted with permission and not covered by the repository licence.'
+  regex: '^:::\nSource'

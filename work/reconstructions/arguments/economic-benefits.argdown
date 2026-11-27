@@ -1,0 +1,27 @@
+/*
+  Logical reconstruction: <Economic Benefits>.
+  Owned by: reconstructor. Included from main.argdown; gist defined in map.argdown.
+  First PCS (M2). Corpus lines 34-35. Annotation: A-economic-benefits
+  (claim span C-economic-benefits: "Vaccines provide economic benefits for society.").
+  Scheme: induction from evidence (societal savings, return on investment),
+  serving as a pro-side reason for the thesis.
+  Premise (5) is the unexpressed bridging premise (same style as the
+  save-lives bridging premise) that the state should require vaccination
+  that yields large economic benefits for society; the corpus argues for
+  vaccination broadly, so the link to *requiring* it is implicit.
+  The conclusion mirrors save-lives.argdown: a two-part conclusion whose
+  first part is the claim node and whose second part grounds the +> edge to
+  the thesis.
+*/
+
+<Economic Benefits> {implicit_premises: [5]}
+
+(1) The CDC estimates that vaccinated children born between 1994 and 2018 have yielded net savings of $406 billion in direct costs and $1.9 trillion in societal costs, which includes money saved by preventing lost productivity due to disability and early death.
+(2) The United States saves about $27 per $1 invested in DTaP vaccination, and $13 per $1 spent on MMR vaccination.
+(3) UNICEF estimates that $6.2 billion could be saved in treatment costs if vaccines were more prominent in the world's poorest countries; the International Vaccines Access Center at Johns Hopkins Bloomberg School of Public Health estimates that $62.9 billion could be saved by providing Hib, pneumococcal, and rotavirus vaccinations to the 73 poorest countries.
+-- {"from": [1,2,3], "scheme": "Induction from evidence (societal savings, return on investment)"} --
+(4) [Vaccines Benefit Society Economically]: Vaccines provide economic benefits for society.
+(5) The state should require vaccination that yields large economic benefits for society.
+-- {"from": [4,5], "scheme": "practical syllogism (bridging premise on state action)"} --
+(6) Requiring vaccination benefits society economically, and vaccines should be required for children.
+  +> [Mandates Justified]

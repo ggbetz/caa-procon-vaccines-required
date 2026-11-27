@@ -1,0 +1,30 @@
+/*
+  Logical reconstruction: <Serious Side Effects>.
+  Owned by: reconstructor. Included from main.argdown; gist defined in map.argdown.
+  First PCS (M2). Corpus lines 24-25. Annotation: A-serious-side-effects
+  (claim span C-serious-side-effects: "Vaccines can cause serious and
+  sometimes fatal side effects.").
+  Scheme: induction from evidence (CDC-reported adverse-event frequencies).
+  Premise (5) is the annotated corpus claim (C-serious-side-effects); the
+  CDC evidence premises (1)-(4) support it. Premise (6) is the unexpressed
+  bridging principle (same style as the medical-consensus bridging premise,
+  Maxim 25) that requiring a medical intervention exposes children to its
+  serious harms. The tree is compressed (single inference) so that the
+  medical-consensus attack can target premise (5) directly.
+  NOTE (flagged to PM): the map edge [Mandates Justified] <- <Serious Side
+  Effects> is grounded here as an attack from the final conclusion; strictly
+  the conclusion states a harm, not the negation of the thesis — the attack
+  reading treats the harm as a defeating reason, mirroring the sketch.
+*/
+
+<Serious Side Effects> {implicit_premises: [6]}
+
+(1) According to the CDC, all vaccines carry a risk of a life-threatening allergic reaction (anaphylaxis) in about one per million children.
+(2) The rotavirus vaccination can cause intussusception, a type of bowel blockage that may require hospitalization, in about one per 20,000 babies in the United States.
+(3) Long-term seizures, coma, lowered consciousness, and permanent brain damage may be associated with the DTaP (diphtheria, tetanus, and pertussis) and MMR vaccines, though the CDC notes the rarity of the reaction makes it difficult to determine causation.
+(4) The CDC reports that pneumonia can be caused by the chickenpox vaccine, and a "small possibility" exists that the flu vaccine could be associated with Guillain-Barré Syndrome, a disorder in which the person's immune system attacks parts of the peripheral nervous system, in about one or two per million people vaccinated.
+(5) [Vaccines Cause Serious Side Effects]: Vaccines can cause serious and sometimes fatal side effects in children.
+(6) Requiring children to undergo a medical intervention exposes them to serious harm if that intervention can cause them serious and sometimes fatal side effects.
+-- {"from": [1,2,3,4,5,6], "scheme": "Induction from evidence (reported adverse-event frequencies) + bridging premise"} --
+(7) [Requiring Exposes Harm]: Requiring vaccination exposes children to serious harm.
+  -> [Mandates Justified]

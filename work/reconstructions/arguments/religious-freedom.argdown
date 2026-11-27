@@ -1,0 +1,63 @@
+/*
+  Logical reconstruction: <Religious Freedom>.
+  Owned by reconstructor. Included from main.argdown; gist defined in map.argdown.
+  Refined inference tree (M3): intermediate conclusion (4)/(5) split; bridging
+  premise (6) explicit + implicit. Corpus lines 12-13. Annotation: A-religious-freedom
+  (claim span C-religious-freedom: "Mandatory vaccines infringe upon
+  constitutionally protected religious freedoms.").
+  Scheme: rights-based (free exercise).
+  Formalized (SMT-LIB, propositional). Formalization choices:
+  - (1) is read as: some parents have sincere religious convictions against
+    having their children vaccinated (the named religions oppose vaccines and
+    mandatory vaccination) — the instantiation the corpus provides.
+  - (4) is read as the free-exercise standard: compelling parents to act
+    against their sincere religious convictions infringes constitutionally
+    protected religious freedom (the First Amendment protection, extended to
+    state and local governments by Cantwell v. Connecticut).
+  - (6) is read as the normative bridge: if the state would compel an action
+    (here: having children vaccinated) that violates constitutionally
+    protected religious freedom, vaccines should not be required for children.
+*/
+
+<Religious Freedom> {implicit_premises: [6]}
+
+(1) Some parents have sincere religious convictions against having their children vaccinated (several religions — including Christian Scientists, Amish communities, the Church of Illumination, and the Universal Family Church — oppose vaccines and mandatory vaccinations).
+{
+  formula: "conv_against"
+  declarations:
+    "(declare-const conv_against Bool)": "some parents have sincere religious convictions against having their children vaccinated"
+}
+(2) Mandatory vaccine requirements for children require parents to have their children vaccinated.
+{
+  formula: "req_compel"
+  declarations:
+    "(declare-const req_compel Bool)": "mandatory vaccine requirements for children require parents to have their children vaccinated"
+}
+-- {"from": [1,2], "scheme": "instantiation"} --
+(3) Mandatory vaccine requirements for children compel parents to act against the teachings of their sincere religious convictions.
+{
+  formula: "(and conv_against req_compel)"
+}
+(4) The First Amendment protects the free exercise of religion against government infringement, and this protection extends to state and local governments (Cantwell v. Connecticut, 1939): compelling parents to act against their sincere religious convictions infringes constitutionally protected religious freedom.
+{
+  formula: "(=> (and conv_against req_compel) infringe)"
+  declarations:
+    "(declare-const infringe Bool)": "mandatory vaccine requirements for children infringe constitutionally protected religious freedom"
+}
+-- {"from": [3,4], "scheme": "Rights-based (free exercise)"} --
+(5) Mandatory vaccine requirements for children infringe constitutionally protected religious freedom.
+{
+  formula: "infringe"
+}
+(6) The state should not compel actions that violate constitutionally protected religious freedom: if a requirement compels parents to act against their sincere religious convictions, vaccines should not be required for children.
+{
+  formula: "(=> infringe not_required)"
+  declarations:
+    "(declare-const not_required Bool)": "vaccines should not be required for children"
+}
+-- {"from": [5,6], "scheme": "Bridging premise (rights-based, free exercise)"} --
+(7) Vaccines should not be required for children.
+{
+  formula: "not_required"
+}
+  -> [Mandates Justified]

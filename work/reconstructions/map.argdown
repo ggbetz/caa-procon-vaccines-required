@@ -1,19 +1,168 @@
 /*
-  Argument map: central claims, argument gists, dialectical structure.
+  Argument map: claims, argument gists, dialectical structure.
   Owned by: mapper. Included from main.argdown.
-  Reference example: method/examples/censorship/reconstructions/map.argdown
+  SKETCH (first pass), aligned with work/annotations/vaccines.yml
+  (each argument node carries annotation_ids at its first occurrence).
+  Central claim [Mandates Justified] has no corpus span: the Background
+  section only describes mandates; the label is coined.
+  Framing choice: central thesis is about *requiring* vaccination (synopsis
+  open question). Pro arguments mostly argue for vaccination broadly; their
+  support of the mandate thesis is flagged where the link is implicit in the
+  text (esp. <Herd Immunity>). Central-claim label is coined
+  ([Mandates Justified]); the synopsis's [Vaccine Mandates] is the question,
+  [Pro Required]/[Anti Required] the positions — neither is truth-apt.
+  Structural notes:
+  - <Still Necessary>: direct rebuttal to <Diseases Disappeared>; supports
+    the thesis via the bridging premise that still-necessary vaccination
+    should be required.
+  - <Eradication Track Record>: direct rebuttal to <Diseases Disappeared>
+    (credits the disappearance to vaccination itself); also supports thesis.
+  - <Medical Consensus on Safety>: attacks <Serious Side Effects>
+    (annotation A-medical-consensus attacks C-serious-side-effects).
+  - <No Trust in Regulators>: undercuts the evidential authority behind
+    <Medical Consensus on Safety> (and the CDC statistics the pro side relies
+    on throughout); sketch stage renders undercutting as a plain attack.
+  - <Herd Immunity>: synopsis open question — the text argues for vaccination
+    broadly; the link to *requiring* vaccination (refusal undermines third
+    parties) is implicit rather than argued.
+  - <Natural Immunity>: synopsis open question — whether this is primarily an
+    effectiveness claim or an "unnaturalness" claim is underdetermined; gist
+    covers both.
 */
 
 /*******************************/
 /***      Central Claims     ***/
 /*******************************/
 
-[Stub]: This map has not been initialized yet — replace this placeholder with the project's central claims, argument gists, and argument map, following method/examples/censorship/reconstructions/map.argdown. {isInMap: false}
+[Mandates Justified]: Vaccines should be required for children, in particular for entry into public school.
 
 /*******************************/
 /***     Argument Gists      ***/
 /*******************************/
 
+<Still Necessary>: Because vaccine-preventable diseases are only a plane ride away, still endemic elsewhere, and still claim many children's lives worldwide, vaccination is still necessary.
+{
+  annotation_ids:
+    work/annotations/vaccines.yml:
+      - "A-still-necessary"
+}
+
+<Protect Future Generations>: Because vaccinated mothers protect unborn children from birth defects and vaccinated communities can help eradicate diseases, requiring vaccination protects future generations.
+{
+  annotation_ids:
+    work/annotations/vaccines.yml:
+      - "A-protect-future"
+}
+
+<Save Lives>: Because vaccines are 90-99% effective and vaccination prevented millions of illnesses, hospitalizations and early deaths, requiring vaccination saves children's lives.
+{
+  annotation_ids:
+    work/annotations/vaccines.yml:
+      - "A-save-lives"
+}
+
+<Medical Consensus on Safety>: Because major medical organizations (CDC, FDA, WHO, AAP and others) state that vaccines are safe, requiring vaccination does not expose children to serious harm.
+{
+  annotation_ids:
+    work/annotations/vaccines.yml:
+      - "A-medical-consensus"
+}
+
+<Herd Immunity>: Because the unvaccinatable (too young, immune-compromised) rely on community immunity and individual refusal can let outbreaks grow, requiring vaccination protects third parties.
+{
+  annotation_ids:
+    work/annotations/vaccines.yml:
+      - "A-herd-immunity"
+}
+
+<Time and Money>: Because vaccine-preventable illness costs families far more time and money than vaccination, requiring vaccination saves families time and money.
+{
+  annotation_ids:
+    work/annotations/vaccines.yml:
+      - "A-time-money"
+}
+
+<Economic Benefits>: Because vaccination yields large direct and societal savings with high returns on investment, requiring vaccination benefits society economically.
+{
+  annotation_ids:
+    work/annotations/vaccines.yml:
+      - "A-economic-benefits"
+}
+
+<Eradication Track Record>: Because vaccines eradicated smallpox and nearly eradicated polio, the diseases' disappearance is due to vaccination and vaccination remains necessary.
+{
+  annotation_ids:
+    work/annotations/vaccines.yml:
+      - "A-eradication"
+}
+
+<Religious Freedom>: Because mandatory vaccines infringe constitutionally protected religious freedoms, vaccines should not be required for children.
+{
+  annotation_ids:
+    work/annotations/vaccines.yml:
+      - "A-religious-freedom"
+}
+
+<No Government Intervention>: Because medical decisions for children belong to parents and state coercion over bodily and medical choices opens a slide against individual freedoms, the government should not intervene in personal medical choices.
+{
+  annotation_ids:
+    work/annotations/vaccines.yml:
+      - "A-no-government"
+}
+
+<Serious Side Effects>: Because vaccines can cause serious and sometimes fatal side effects, requiring vaccination exposes children to serious harm.
+{
+  annotation_ids:
+    work/annotations/vaccines.yml:
+      - "A-serious-side-effects"
+}
+
+<No Trust in Regulators>: Because pharmaceutical companies, the FDA and the CDC cannot be trusted to make and regulate safe vaccines (profit motive, regulatory revolving door, past withdrawals), the safety assurances the pro side relies on are unreliable.
+{
+  annotation_ids:
+    work/annotations/vaccines.yml:
+      - "A-no-trust"
+}
+
+<Diseases Disappeared>: Because the diseases that vaccines target have essentially disappeared in the United States, there is no reason to vaccinate against them.
+{
+  annotation_ids:
+    work/annotations/vaccines.yml:
+      - "A-diseases-disappeared"
+}
+
+<Natural Immunity>: Because natural infection almost always causes better immunity than vaccination and vaccines are artificial, natural immunity is preferable to vaccination.
+{
+  annotation_ids:
+    work/annotations/vaccines.yml:
+      - "A-natural-immunity"
+}
+
 /*******************************/
-/***      Argument Map       ***/
+/***      Argument Map      ***/
 /*******************************/
+
+[Mandates Justified]
+  <+ <Still Necessary>
+    <- <Diseases Disappeared>
+    <- <Eradication Track Record>
+  <+ <Medical Consensus on Safety>
+    -> <Serious Side Effects>
+    <- <No Trust in Regulators>
+  <+ <Save Lives>
+  <+ <Protect Future Generations>
+  <+ <Herd Immunity>
+  <+ <Time and Money>
+  <+ <Economic Benefits>
+  <- <Religious Freedom>
+  <- <No Government Intervention>
+  <- <Serious Side Effects>
+  <- <Natural Immunity>
+
+<Diseases Disappeared>
+  <- <Still Necessary>
+  <- <Eradication Track Record>
+
+<Medical Consensus on Safety>
+  -> <Serious Side Effects>
+  <- <No Trust in Regulators>

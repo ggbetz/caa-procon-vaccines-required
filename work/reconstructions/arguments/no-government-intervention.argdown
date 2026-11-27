@@ -1,0 +1,24 @@
+/*
+  Logical reconstruction: <No Government Intervention>.
+  Owned by: reconstructor. Included from main.argdown; gist defined in map.argdown.
+  First PCS. Corpus lines 20-21. Annotation: A-no-government
+  (claim span C-no-government: "The government should not intervene in
+  personal medical choices.").
+  Scheme: rights-based (bodily sovereignty / anti-paternalism) + slippery
+  slope. Intermediate conclusion (4) carries the annotated claim; premise
+  (5) is the unexpressed bridging premise that vaccine requirements are
+  government interventions in personal medical choices (the corpus asserts
+  the anti-intervention norm, not its application to mandates).
+*/
+
+<No Government Intervention> {implicit_premises: [5]}
+
+(1) Medical decisions for children should be left to the parents or caregivers.
+(2) Freedom over one's physical person is the most basic freedom of all, and people in a free society should be sovereign over their own bodies; when we give government the power to make medical decisions for us, we in essence accept that the state owns our bodies (Ron Paul, MD).
+(3) If the State can tag, track down and force citizens against their will to be injected with biological products of known and unknown toxicity, there will be no limit on which individual freedoms the State can take away in the name of the greater good tomorrow (Barbara Loe Fisher, National Vaccine Information Center).
+-- {"from": [1,2,3], "scheme": "Rights-based (bodily sovereignty, anti-paternalism) + slippery slope"} --
+(4) [No Government Intervention Claim]: The government should not intervene in personal medical choices.
+(5) Required vaccinations for children are government interventions in personal medical choices.
+-- {"from": [4,5], "scheme": "Bridging premise (subsumption: mandates under the anti-intervention norm)"} --
+(6) Vaccines should not be required for children.
+  -> [Mandates Justified]

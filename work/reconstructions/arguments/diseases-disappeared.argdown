@@ -1,0 +1,22 @@
+/*
+  Logical reconstruction: <Diseases Disappeared>.
+  Owned by: reconstructor. Included from main.argdown; gist defined in map.argdown.
+  First PCS (M3). Corpus lines 14-15. Annotation: A-diseases-disappeared
+  (claim span C-diseases-disappeared: "Diseases that vaccines target have
+  essentially disappeared.").
+  Scheme: subsumption (no-occurrence/no-vaccination principle).
+  Premise (2) is the unexpressed bridging premise that a disease that no
+  longer occurs locally no longer warrants vaccination; it is the natural
+  attack point for <Still Necessary> and <Eradication Track Record>.
+  The conclusion [No Reason To Vaccinate] attacks the premise
+  [Still Endemic Or Imported] of <Still Necessary>, grounding the map edge
+  <Diseases Disappeared> -> <Still Necessary>.
+*/
+
+<Diseases Disappeared> {implicit_premises: [2]}
+
+(1) [Diseases Essentially Disappeared]: Diseases that vaccines target have essentially disappeared in the United States: the CDC reported 57 cases of and nine deaths from diphtheria between 1980 and 2016; fewer than 64 cases and 11 deaths per year from tetanus have been reported since 1989; polio has been declared eradicated in the United States since 1979; and there have been only 32 deaths from mumps and 42 deaths from rubella since 1979.
+(2) [No Local Disease No Vaccination]: A disease that no longer occurs locally (has essentially disappeared in the United States) no longer warrants vaccination against it.
+-- {"from": [1,2], "scheme": "Subsumption (no-occurrence/no-vaccination principle)"} --
+(3) [No Reason To Vaccinate]: There is no reason to vaccinate against diseases that no longer occur in the United States.
+  -> [Still Endemic Or Imported]

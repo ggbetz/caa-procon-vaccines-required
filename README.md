@@ -16,7 +16,7 @@
 
 A comprehensive argumentation analysis of the ProCon.org debate **"Should Vaccines Be Required for Children?"**, the sample debate that ships with the [argunauts-starter template](https://github.com/debatelab/argunauts-starter).
 
-**Source.** [`corpus/vaccines.md`](corpus/vaccines.md): the debate's background section and 14 of its 19 pro and con arguments, verbatim (ProCon.org, last updated 15 Dec. 2021; [archived copy](https://web.archive.org/web/20220308134119/https://vaccines.procon.org/)). The arguments are reordered and lack their Pro/Con labels, so the agents have to work out each argument's stance and dialectical role from the text alone.
+**Source.** ProCon.org, "Should Vaccines Be Required for Children?" (last updated 15 Dec. 2021; [archived copy](https://web.archive.org/web/20220308134119/https://vaccines.procon.org/)): the debate's background section and 14 of its 19 pro and con arguments, verbatim, reordered and without their Pro/Con labels, so the agents had to work out each argument's stance and dialectical role from the text alone. The text itself is no longer in this repository (see the licence note below): [`corpus/vaccines.md`](corpus/vaccines.md) now only describes the excerpt and links the archived copy. The analysis is finished and the repository archived; the checks need the original text.
 
 **What's in the debate.** Eight arguments for mandatory childhood vaccination (lives saved, herd immunity, the persistence of vaccine-preventable diseases, protection of future generations, expert consensus on safety, cost savings for families and for society, the eradication record) and six against (religious freedom, parental medical autonomy, side effects, distrust of pharmaceutical companies and regulators, the near-disappearance of the target diseases, the claimed superiority of natural immunity). Several pairs clash directly, for example "diseases have essentially disappeared" against "vaccine-preventable diseases have not disappeared".
 
@@ -28,7 +28,7 @@ A comprehensive argumentation analysis of the ProCon.org debate **"Should Vaccin
 
 *Argument map rendered from [`work/reconstructions/map.argdown`](work/reconstructions/map.argdown) with `just map-export`. Dark nodes are arguments, white nodes claims; green arrows are supports, red arrows attacks. Click to enlarge.*
 
-**Licence note.** The corpus text is reprinted in line with ProCon.org reuse policy and is not covered by this repository's AGPL-3.0 licence.
+**Licence note.** ProCon.org has not granted permission to reprint the debate, so the corpus text has been replaced by a pointer to the source. The analysis in `work/` refers to it by line numbers and quotes short passages; it is covered by this repository's AGPL-3.0 licence, the quoted passages are not.
 
 ---
 
